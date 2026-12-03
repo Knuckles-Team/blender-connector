@@ -11,11 +11,9 @@ repos:
   # Use the reviewed, already-provisioned toolchain; hooks never install it.
   - id: scanner-versions
     stages: [pre-push]
-  - id: complexity-staged
+  - id: complexity
   - id: kiss-staged
   - id: dupehound-changed
-  - id: complexity-census
-    stages: [pre-push]
   - id: kiss-census
     stages: [pre-push]
   - id: public-surface
