@@ -128,16 +128,45 @@ def load_app_source(path: Path) -> BlenderSource:
     app = document.get("app")
     if not isinstance(app, str) or app != path.stem:
         raise ValueError(f"{path.name}: the app name must match the file name")
-    classes = tuple(
+    functionalities = _functionalities(document)
+    roles = _roles(document)
+    _check_references(document, functionalities, roles)
+    defaults = document.get("agent_defaults") or {}
+    return BlenderSource(
+        app=app,
+        summary=str(document.get("summary", "")).strip(),
+        classes=_classes(document),
+        functionalities=functionalities,
+        prerequisites=_strs(document.get("prerequisites", [])),
+        data_locations=_data_locations(document),
+        recovery=_recovery(document.get("recovery", [])),
+        roles=roles,
+        agent_never=_strs(defaults.get("never", [])),
+        agent_outputs=_strs(defaults.get("outputs", [])),
+    )
+
+
+def _named_items(document, key) -> list[dict]:
+    return [
+        item
+        for item in document.get(key, [])
+        if isinstance(item, dict) and item.get("name")
+    ]
+
+
+def _classes(document) -> tuple[AppClass, ...]:
+    return tuple(
         AppClass(
             name=str(item["name"]),
             parent=str(item["parent"]),
             description=str(item.get("description", "")),
         )
-        for item in document.get("classes", [])
-        if isinstance(item, dict) and item.get("name")
+        for item in _named_items(document, "classes")
     )
-    functionalities = tuple(
+
+
+def _functionalities(document) -> tuple[Functionality, ...]:
+    return tuple(
         Functionality(
             name=str(item["name"]),
             description=str(item.get("description", "")),
@@ -149,16 +178,12 @@ def load_app_source(path: Path) -> BlenderSource:
             reads=_strs(item.get("reads", [])),
             writes=_strs(item.get("writes", [])),
         )
-        for item in document.get("functionality", [])
-        if isinstance(item, dict) and item.get("name")
+        for item in _named_items(document, "functionality")
     )
-    for func in functionalities:
-        for step in func.steps:
-            if step.tool and step.tool not in func.tools:
-                raise ValueError(
-                    f"{func.name}: step tool {step.tool!r} is not in its tool list"
-                )
-    roles = tuple(
+
+
+def _roles(document) -> tuple[Role, ...]:
+    return tuple(
         Role(
             name=str(item["name"]),
             title=str(item.get("title", item["name"])),
@@ -170,40 +195,46 @@ def load_app_source(path: Path) -> BlenderSource:
             never=_strs(item.get("never", [])),
             outputs=_strs(item.get("outputs", [])),
         )
-        for item in document.get("roles", [])
-        if isinstance(item, dict) and item.get("name")
+        for item in _named_items(document, "roles")
     )
-    locations = {
-        str(i["name"])
-        for i in document.get("data_locations", [])
-        if isinstance(i, dict) and i.get("name")
-    }
+
+
+def _data_locations(document) -> tuple[DataLocation, ...]:
+    return tuple(
+        DataLocation(name=str(i["name"]), where=str(i.get("where", "")))
+        for i in _named_items(document, "data_locations")
+    )
+
+
+def _check_references(document, functionalities, roles) -> None:
     for func in functionalities:
-        for name in (*func.reads, *func.writes):
-            if name not in locations:
-                raise ValueError(f"{func.name}: unknown data location {name!r}")
-    defaults = document.get("agent_defaults") or {}
+        _check_step_tools(func)
+    locations = {location.name for location in _data_locations(document)}
+    for func in functionalities:
+        _check_locations(func, locations)
     known = {func.name for func in functionalities}
     for role in roles:
-        for name in role.functionalities:
-            if name not in known:
-                raise ValueError(f"role {role.name}: unknown functionality {name!r}")
-    return BlenderSource(
-        app=app,
-        summary=str(document.get("summary", "")).strip(),
-        classes=classes,
-        functionalities=functionalities,
-        prerequisites=_strs(document.get("prerequisites", [])),
-        data_locations=tuple(
-            DataLocation(name=str(i["name"]), where=str(i.get("where", "")))
-            for i in document.get("data_locations", [])
-            if isinstance(i, dict) and i.get("name")
-        ),
-        recovery=_recovery(document.get("recovery", [])),
-        roles=roles,
-        agent_never=_strs(defaults.get("never", [])),
-        agent_outputs=_strs(defaults.get("outputs", [])),
-    )
+        _check_role(role, known)
+
+
+def _check_step_tools(func: Functionality) -> None:
+    for step in func.steps:
+        if step.tool and step.tool not in func.tools:
+            raise ValueError(
+                f"{func.name}: step tool {step.tool!r} is not in its tool list"
+            )
+
+
+def _check_locations(func: Functionality, locations: set[str]) -> None:
+    for name in (*func.reads, *func.writes):
+        if name not in locations:
+            raise ValueError(f"{func.name}: unknown data location {name!r}")
+
+
+def _check_role(role: Role, known: set[str]) -> None:
+    for name in role.functionalities:
+        if name not in known:
+            raise ValueError(f"role {role.name}: unknown functionality {name!r}")
 
 
 def _strs(values) -> tuple[str, ...]:
