@@ -59,14 +59,26 @@ def _text(content: list[Any]) -> str:
     )
 
 
-async def _wait_ready(client: Any) -> dict[str, Any]:
+async def _wait_ready(url: str) -> dict[str, Any]:
+    """Poll until the connector accepts a connection and reports the add-on reachable.
+
+    ``docker compose up -d`` returns before the connector listens, so a refused or failed
+    connection is retried until the deadline like an unreachable add-on socket.
+    """
+    from fastmcp import Client
+
     deadline = time.monotonic() + READY_TIMEOUT_S
     last: dict[str, Any] = {}
     while time.monotonic() < deadline:
-        result = await client.call_tool("handshake", {})
-        last = dict(result.data or {})
-        if not check_handshake(last):
-            return last
+        try:
+            async with Client(url) as client:
+                result = await client.call_tool("handshake", {})
+        except Exception as exc:  # the connector is not listening yet
+            last = {"addon_socket": {"error": f"connector not reachable: {exc}"}}
+        else:
+            last = dict(result.data or {})
+            if not check_handshake(last):
+                return last
         await asyncio.sleep(POLL_S)
     return last
 
@@ -74,8 +86,10 @@ async def _wait_ready(client: Any) -> dict[str, Any]:
 async def run(url: str) -> list[str]:
     from fastmcp import Client
 
+    problems = check_handshake(await _wait_ready(url))
+    if problems:
+        return problems
     async with Client(url) as client:
-        problems = check_handshake(await _wait_ready(client))
         scene = await client.call_tool("blender_get_scene_info", {})
         problems += check_scene(_text(scene.content))
         look = await client.call_tool(

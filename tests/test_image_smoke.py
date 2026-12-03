@@ -71,3 +71,35 @@ def test_the_workflow_builds_runs_and_asserts() -> None:
         step.get("if") == "always()" and "down -v" in step["run"]
         for step in job["steps"]
     )
+
+
+@pytest.mark.spec("CONN-BLENDER-CONNECTOR-R018")
+def test_the_smoke_waits_for_a_connector_that_is_not_listening_yet(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import asyncio
+
+    import fastmcp
+
+    attempts: list[int] = []
+
+    class Flaky:
+        def __init__(self, url: str) -> None:
+            self.url = url
+
+        async def __aenter__(self) -> Flaky:
+            attempts.append(1)
+            if len(attempts) < 3:
+                raise RuntimeError("Client failed to connect: refused")
+            return self
+
+        async def __aexit__(self, *exc: object) -> None:
+            return None
+
+        async def call_tool(self, name: str, args: dict) -> SimpleNamespace:
+            return SimpleNamespace(data=HEALTHY)
+
+    monkeypatch.setattr(fastmcp, "Client", Flaky)
+    monkeypatch.setattr(smoke, "POLL_S", 0)
+    assert asyncio.run(smoke._wait_ready("http://x/mcp")) == HEALTHY
+    assert len(attempts) == 3
