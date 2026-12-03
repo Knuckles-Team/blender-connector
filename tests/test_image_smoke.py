@@ -101,5 +101,6 @@ def test_the_smoke_waits_for_a_connector_that_is_not_listening_yet(
 
     monkeypatch.setattr(fastmcp, "Client", Flaky)
     monkeypatch.setattr(smoke, "POLL_S", 0)
-    assert asyncio.run(smoke._wait_ready("http://x/mcp")) == HEALTHY
+    client = asyncio.run(smoke._connect("http://x/mcp"))
+    assert isinstance(client, Flaky)
     assert len(attempts) == 3
