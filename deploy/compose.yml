@@ -12,7 +12,7 @@ name: blender-connector
 
 services:
   blender:
-    image: ${BLENDER_IMAGE:?set BLENDER_IMAGE to the Blender image, pinned by digest}
+    image: ${BLENDER_IMAGE:?set BLENDER_IMAGE to the Blender image, pinned as name@sha256:digest}
     user: "10001:10001"
     init: true
     shm_size: 512m
@@ -46,7 +46,7 @@ services:
     restart: unless-stopped
 
   connector:
-    image: ${CONNECTOR_IMAGE:?set CONNECTOR_IMAGE to the connector image, pinned by digest}
+    image: ${CONNECTOR_IMAGE:?set CONNECTOR_IMAGE to the connector image, pinned as name@sha256:digest}
     network_mode: "service:blender"
     user: "10001:10001"
     init: true
@@ -76,7 +76,7 @@ services:
   # authenticating gateway in front of it before exposing it to anyone.
   viewer:
     profiles: [viewer]
-    image: ${BLENDER_IMAGE:?set BLENDER_IMAGE to the Blender image, pinned by digest}
+    image: ${BLENDER_IMAGE:?set BLENDER_IMAGE to the Blender image, pinned as name@sha256:digest}
     command: ["viewer"]
     user: "10001:10001"
     init: true
