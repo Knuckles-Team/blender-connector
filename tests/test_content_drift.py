@@ -18,6 +18,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 pytestmark = pytest.mark.spec("CONN-BLENDER-CONNECTOR-CONTENT-R007")
 
 
+@pytest.mark.spec("CONN-BLENDER-CONNECTOR-CONTENT-R006")
+@pytest.mark.spec("CONN-BLENDER-CONNECTOR-R010")
 def test_committed_content_matches_snapshot() -> None:
     result = subprocess.run(
         [
@@ -43,6 +45,7 @@ def test_functionality_partition_covers_the_snapshot() -> None:
     assert unassigned_tools(source, snapshot) == []
 
 
+@pytest.mark.spec("CONN-BLENDER-CONNECTOR-CONTENT-R005")
 def test_render_refuses_an_unknown_tool() -> None:
     from blender_connector.content_gen.errors import (
         CONTENT_PROMPT_TOOL_UNKNOWN,

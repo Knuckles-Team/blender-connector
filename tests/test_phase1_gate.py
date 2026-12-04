@@ -14,7 +14,10 @@ from fastmcp import Client
 
 from blender_connector.mcp_server import build_server
 
-pytestmark = pytest.mark.spec("CONN-BLENDER-CONNECTOR-R009")
+pytestmark = [
+    pytest.mark.spec("CONN-BLENDER-CONNECTOR-R009"),
+    pytest.mark.spec("CONN-BLENDER-CONNECTOR-R006"),
+]
 
 # The fixture upstream serves exactly these tools, namespaced by app.
 FIXTURE_TOOLS = ("execute_blender_code", "get_scene_info", "look")

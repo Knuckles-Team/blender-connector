@@ -43,6 +43,7 @@ def test_default_content_surfaces(clean_upstream_env, monkeypatch) -> None:
             assert path.stem in prompts
 
 
+@pytest.mark.spec("CONN-BLENDER-CONNECTOR-CONTENT-R008")
 def test_the_kit_review_prompt_is_listed(clean_upstream_env, monkeypatch) -> None:
     """CONN-BLENDER-CONNECTOR-CONTENT-R008: the kit review functionality is served."""
     monkeypatch.setenv("SCION_UPSTREAMS_DISABLED", "blender")
