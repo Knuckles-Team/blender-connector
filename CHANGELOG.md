@@ -14,4 +14,3 @@
 
 ### Changed
 - Require scion-sdk 0.14.1. The server starts under the SDK's served-security profile and its owner-approval check.
-
