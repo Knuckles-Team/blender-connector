@@ -47,7 +47,7 @@ Unknowns settled during the build:
 
 - Which upstream to wrap: the popular third-party `mcp-for-blender` (formerly `blender-mcp`); no official Blender MCP is verifiable from the build host, recorded in the scope document.
 - The served surface: ten tools for a plain MCP client, plus four resources; the app-extension-only tools are hidden from that client.
-- SDK 0.7.1 requires an explicit `SandboxRoots` on stdio declarations, so the empty grant is spelled out.
+- The SDK requires an explicit `SandboxRoots` on stdio declarations, so the empty grant is spelled out.
 - The namespace owns its tool-name prefix: the native tool is `handshake`, not `blender_handshake`.
 
 ## Phase 1: Design
