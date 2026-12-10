@@ -90,7 +90,7 @@ An operator starts Blender with a virtual display and the connector next to it, 
 
 - The upstream binary `mcp-for-blender` (the `mcp-for-blender` project) is available on the operator host through `uv tool install mcp-for-blender`.
 - The surface served to a plain MCP client holds ten tools. The upstream's app-extension-only tools (the viewport app surface and mention search) are not part of that surface and are not in the committed snapshot; a client with app support is a snapshot refresh plus a source extension, gated by the drift checks.
-- The SDK registry rows (`SCION-CONNECTOR-CONTROL-R914`) land before the rows here that depend on them; scion-sdk 0.7.1 from PyPI satisfies them.
+- The SDK registry rows (`SCION-CONNECTOR-CONTROL-R914`) land before the rows here that depend on them; scion-sdk 0.15.1 from PyPI satisfies them.
 - No official Blender MCP is verifiable from the build host. The wrapped upstream is the popular third-party `mcp-for-blender`, recorded in the scope document.
 
 ## Scope and interfaces
