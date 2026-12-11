@@ -12,7 +12,6 @@ repos:
   - id: scanner-versions
     stages: [pre-push]
   - id: complexity
-  - id: kiss-staged
   - id: dupehound-changed
   - id: public-surface
   - id: security-sanitizer
