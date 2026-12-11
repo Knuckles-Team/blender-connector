@@ -9,7 +9,7 @@ import pytest
 
 pytestmark = pytest.mark.spec("CONN-BLENDER-CONNECTOR-R020")
 
-PIN = "scion-sdk[mcp]>=0.15.1,<0.16"
+PIN = "scion-sdk[mcp]>=0.16.0,<0.17"
 
 
 def test_the_sdk_pin_is_the_current_line() -> None:
