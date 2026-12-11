@@ -27,5 +27,15 @@ Governing spec: [spec.md](spec.md).
 | T-017 | `CONN-BLENDER-CONNECTOR-R017` | `tests/test_images.py::test_viewer_is_a_profile_bound_to_loopback_and_documented_as_gated` | The viewer service is under the `viewer` profile, publishes on loopback only and the guide says it sits behind a gateway. |
 | T-018 | `CONN-BLENDER-CONNECTOR-R018` | `tests/test_image_smoke.py::test_the_smoke_assertions_accept_a_healthy_result`, `::test_the_smoke_assertions_name_each_failure` and `::test_the_workflow_builds_runs_and_asserts` | The assertions pass a healthy result and name each failure; the workflow builds both images, starts the bundle and runs the script. |
 | T-019 | `CONN-BLENDER-CONNECTOR-R019` | `tests/test_images.py::test_the_deployment_guide_covers_the_images` | The guide names each image, the compose files, the display switch, the secrets directory, the viewer profile and the gateway, and no private host. |
-| T-020 | `CONN-BLENDER-CONNECTOR-R020` | `tests/test_packaging.py::test_the_sdk_pin_is_the_current_line` | The three pins read `>=0.15.1,<0.16`; the suite passes. |
+| T-020 | `CONN-BLENDER-CONNECTOR-R020` | `tests/test_packaging.py::test_the_sdk_pin_is_the_current_line` | The three pins read `>=0.16.0,<0.17`; the suite passes. |
 | T-021 | `CONN-BLENDER-CONNECTOR-R021` | `tests/test_docs.py::test_readme_and_skill_state_the_addon_socket_risk` | The README section and the generated skill both state the loopback, same-host and no-exposure rules. |
+
+## Row test entries
+
+- `CONN-BLENDER-CONNECTOR-R022`: `tests/test_scion_0_16.py::test_the_scion_sdk_0_16_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.16.0,<0.17, reads uv.lock for a resolved 0.16.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
+
+## Failure modes
+
+| Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
+|---|---|---|---|---|---|---|---|---|
+| `CONN-BLENDER-CONNECTOR-R022` | n/a: the row reads a manifest and a lock, it takes no input | n/a: the dependency set is fixed by pyproject.toml | n/a: resolution is single-threaded at build time | n/a: the manifest and the lock resolve whole or not at all | n/a: reading them is a pure read | n/a: no I/O beyond the local files | n/a: the row holds no credential | `CONN-BLENDER-CONNECTOR-R022` (the bound test fails when a pin leaves the 0.16 line or the lock resolves another line) |
