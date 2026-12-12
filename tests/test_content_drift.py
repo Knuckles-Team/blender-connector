@@ -33,6 +33,7 @@ def test_committed_content_matches_snapshot() -> None:
     assert result.returncode == 0, f"content drift: {result.stdout}\n{result.stderr}"
 
 
+@pytest.mark.spec("CONN-BLENDER-CONNECTOR-CONTENT-R002")
 def test_functionality_partition_covers_the_snapshot() -> None:
     from blender_connector.content_gen.prompts import unassigned_tools
     from blender_connector.content_gen.sources import (
