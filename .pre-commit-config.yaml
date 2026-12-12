@@ -7,27 +7,16 @@ repos:
 - repo: https://github.com/Knuckles-Team/pipelines
   rev: main
   hooks:
-  # Native scanner versions and policy follow the approved shared main source.
-  # Use the reviewed, already-provisioned toolchain; hooks never install it.
-  - id: scanner-versions
-    stages: [pre-push]
   - id: complexity
-  - id: dupehound-changed
-  - id: public-surface
-  - id: security-sanitizer
-  - id: secret-history
-  - id: supply-chain
-  - id: import-cycles
-  - id: env-sprawl
-  - id: stdout-writes
-  - id: swallowed-errors
-  - id: event-loop-blocking
-  - id: no-stub
-  - id: spec-decomposition
-  - id: spec-standard
-  - id: spec-status
-  # Inherit the upstream manual stage; ordinary code checks do not call it.
-  - id: dependency-readiness
+  # The retired scanner-versions, dupehound-changed, public-surface,
+  # security-sanitizer, secret-history, supply-chain, import-cycles,
+  # env-sprawl, stdout-writes, swallowed-errors, event-loop-blocking, no-stub,
+  # spec-decomposition, spec-standard, spec-status and dependency-readiness
+  # references are removed per reference/precommit-standard.md ("Do not add new
+  # references to them" — the ids are DEPRECATED in .pre-commit-hooks.yaml);
+  # the spec family runs as the shared `spec` group at pre-push instead.
+  - id: spec
+    stages: [pre-push]
 
 - repo: https://github.com/pre-commit/pre-commit-hooks
   rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # v6.0.0
@@ -50,15 +39,19 @@ repos:
 
 - repo: local
   hooks:
+  # Repo-specific change (reference/precommit-standard.md rule 6): the two
+  # local checks run through `uv run` so they use the locked project
+  # environment; the bare system python of a checkout need not carry the
+  # project dependencies (scion_sdk), which made these hooks fail there.
   - id: content-drift
     name: Generated content matches the committed snapshot
-    entry: python scripts/generate_blender_content.py --check
+    entry: uv run python scripts/generate_blender_content.py --check
     language: system
     pass_filenames: false
     always_run: true
   - id: pytest
     name: Generated connector contracts
-    entry: python -m pytest tests -q
+    entry: uv run python -m pytest tests -q
     language: system
     pass_filenames: false
     always_run: true
