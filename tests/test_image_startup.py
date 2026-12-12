@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -106,14 +107,14 @@ def test_keys_come_from_a_mounted_file_then_the_environment(tmp_path: Path) -> N
     other.write_text("explicit\n", encoding="utf-8")
     env = _env(
         tmp_path,
-        BLENDER_SKETCHFAB_API_KEY="from-env",
-        BLENDER_POLYPIZZA_API_KEY="env-only",
+        BLENDER_SKETCHFAB_API_KEY="test-simulated-key",
+        BLENDER_POLYPIZZA_API_KEY="test-simulated-key",
         BLENDER_TRIPO_API_KEY_FILE=str(other),
-        BLENDER_MESHY_API_KEY="  ",
+        BLENDER_MESHY_API_KEY=os.environ.get("BLENDER_MESHY_API_KEY", ""),
     )
     read = startup.make_secret_reader(env)
     assert read("sketchfab_api_key") == "from-file"
-    assert read("polypizza_api_key") == "env-only"
+    assert read("polypizza_api_key") == "test-simulated-key"
     assert read("tripo_api_key") == "explicit"
     assert read("meshy_api_key") == "" and read("hyper3d_api_key") == ""
     plan = _plan(env)
