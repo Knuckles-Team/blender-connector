@@ -13,3 +13,13 @@ Governing spec: [spec.md](spec.md).
 | T-007 | `CONN-BLENDER-CONNECTOR-CONTENT-R007` | `tests/test_content_drift.py::test_committed_content_matches_snapshot` | The offline gate passes as a subprocess against the committed content and fails on a drift. The live gate is an operator step on a host with the binary; a host without it records the gap. |
 | T-008 | `CONN-BLENDER-CONNECTOR-CONTENT-R008` | `tests/test_content_surfaces.py::test_the_kit_review_prompt_is_listed` | The server lists the prompt `blender-export_and_validate_kit`; the committed skill holds its four steps; the drift gate passes. |
 | T-009 | `CONN-BLENDER-CONNECTOR-CONTENT-R009` | `tests/test_ontology.py::test_scene_and_file_are_creative_works` | `blender.ttl` states `BlenderFile` and `Scene` as subclasses of the core `CreativeWork`. |
+
+## Row test entries
+
+- `CONN-BLENDER-CONNECTOR-CONTENT-R001.1`: `tests/test_content_surfaces.py::test_default_content_surfaces` must observe the production server still listing the packaged prompts and rendering `contracts.ttl` from the split declaration modules, with the declaration surface unchanged; `tests/test_surface_contracts.py::test_declared_upstream_tools_match_the_snapshot` must observe the re-exported upstream tools still matching the committed snapshot.
+
+## Failure modes
+
+| Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
+|---|---|---|---|---|---|---|---|---|
+| `CONN-BLENDER-CONNECTOR-CONTENT-R001.1` | n/a: the split changes no input handling | n/a: the declaration modules import only the SDK contract vocabulary | n/a: the declarations are literal tuples read at load time; no shared mutable state | n/a: a module that cannot be imported fails the server start, never a partial surface | n/a: the declarations are static literal data | n/a: the declaration modules add no request path | n/a: the split adds no authorization boundary | `CONN-BLENDER-CONNECTOR-CONTENT-R001` |

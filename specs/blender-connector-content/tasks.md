@@ -13,3 +13,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R001 description`. Order is prod
 - [x] T007 [US1] CONN-BLENDER-CONNECTOR-CONTENT-R007 Drift gate for generated content.
 - [x] T008 [US1] CONN-BLENDER-CONNECTOR-CONTENT-R008 Functionality `export_and_validate_kit`.
 - [x] T009 [US1] CONN-BLENDER-CONNECTOR-CONTENT-R009 Scene classes are creative works.
+- [ ] T010 [US1] CONN-BLENDER-CONNECTOR-CONTENT-R001.1 Split the upstream tools and the tool-use contracts into contiguous-run modules under the 300-line cap; the surface links, data locations and business roles stay in the aggregator; the declarations keep their order and content and the rendered `contracts.ttl` stays unchanged.

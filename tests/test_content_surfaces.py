@@ -20,6 +20,7 @@ ROOT = Path(list(importlib.import_module(PACKAGE).__path__)[0])
 pytestmark = pytest.mark.spec("CONN-BLENDER-CONNECTOR-CONTENT-R001")
 
 
+@pytest.mark.spec("CONN-BLENDER-CONNECTOR-CONTENT-R001.1")
 def test_default_content_surfaces(clean_upstream_env, monkeypatch) -> None:
     monkeypatch.setenv("SCION_UPSTREAMS_DISABLED", "blender")
 
