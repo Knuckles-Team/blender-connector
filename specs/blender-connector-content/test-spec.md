@@ -17,9 +17,12 @@ Governing spec: [spec.md](spec.md).
 ## Row test entries
 
 - `CONN-BLENDER-CONNECTOR-CONTENT-R001.1`: `tests/test_content_surfaces.py::test_default_content_surfaces` must observe the production server still listing the packaged prompts and rendering `contracts.ttl` from the split declaration modules, with the declaration surface unchanged; `tests/test_surface_contracts.py::test_declared_upstream_tools_match_the_snapshot` must observe the re-exported upstream tools still matching the committed snapshot.
+- `CONN-BLENDER-CONNECTOR-CONTENT-R010`: `tests/test_surface_aggregator.py::test_the_served_surface_is_byte_identical` (planned): the served surface reads byte-identical through the declaration module alone and through the aggregator's reachable modules.
+
 
 ## Failure modes
 
 | Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
 |---|---|---|---|---|---|---|---|---|
 | `CONN-BLENDER-CONNECTOR-CONTENT-R001.1` | n/a: the split changes no input handling | n/a: the declaration modules import only the SDK contract vocabulary | n/a: the declarations are literal tuples read at load time; no shared mutable state | n/a: a module that cannot be imported fails the server start, never a partial surface | n/a: the declarations are static literal data | n/a: the declaration modules add no request path | n/a: the split adds no authorization boundary | `CONN-BLENDER-CONNECTOR-CONTENT-R001` |
+| `CONN-BLENDER-CONNECTOR-CONTENT-R010` | `CONN-BLENDER-CONNECTOR-CONTENT-R010` (a malformed aggregator re-export refuses at the reader, naming the module and the line). | `CONN-BLENDER-CONNECTOR-CONTENT-R010` (the reader follows the aggregator's in-package imports; without the reachable modules it reads nothing rather than a partial surface). | n/a: the audit reads the package offline and holds no shared state. | n/a: the audit reads every reachable module in one run and reports all gaps at once. | n/a: the read is deterministic over the package content. | n/a: the read sets no limit and walks the package only. | n/a: the audit reads the package and holds no credentials. | n/a: the re-export is a module shape inside the package; a rollback restores the single-module declaration file. |
