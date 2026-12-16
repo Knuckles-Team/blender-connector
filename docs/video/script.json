@@ -1,0 +1,42 @@
+{
+  "topic": "blender-connector — the connector serves its packaged blender content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "Blender Connector is a Model Context Protocol (MCP) server for Blender 3D scene work."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "blender-connector serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Readiness without Blender: the connector-native handshake tool checks the upstream binary and the add-on socket without any Blender protocol traffic."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Drift gates: a committed tool snapshot, byte-checked generated content and a live drift check against the upstream."
+    },
+    {
+      "beat": "honesty",
+      "source": "README.md",
+      "text": "The Blender add-on socket has no authentication: keep it on the same host or pod as the connector, never on an untrusted network."
+    },
+    {
+      "beat": "use",
+      "source": "README.md",
+      "text": "Safe by default: safe mode (BLENDER_MCP_SAFE_MODE=1) and the telemetry opt-out are shipped in the example client entry, and the child gets a clean environment."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "With Blender down, the blender_ calls return the upstream's actionable timeout text while the server, the registry and the content keep serving."
+    }
+  ]
+}
