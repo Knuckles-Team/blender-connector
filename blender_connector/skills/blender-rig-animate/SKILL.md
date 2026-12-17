@@ -91,5 +91,5 @@ Static scene layout (use blender-build-scene) or reviewing the motion only (use 
 
 ## Related
 
-- Router skill `blender`; prompt `blender-rig_animate`.
+- Router skill `blender`; prompt `blender-technical_animator`.
 - Refusals are reported to the operator and never retried past the recovery rows above.

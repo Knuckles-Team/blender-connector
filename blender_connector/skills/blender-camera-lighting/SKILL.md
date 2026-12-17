@@ -81,5 +81,5 @@ Importing an HDRI from a library (use blender-assets with polyhaven hdris) or in
 
 ## Related
 
-- Router skill `blender`; prompt `blender-camera_lighting`.
+- Router skill `blender`; prompt `blender-lookdev_lighting_artist`.
 - Refusals are reported to the operator and never retried past the recovery rows above.
