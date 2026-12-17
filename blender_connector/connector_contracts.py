@@ -58,7 +58,7 @@ LINKS = (
             "blender_execute_blender_code",
             "blender_look",
         ),
-        prompts=("blender-materials",),
+        prompts=("blender-lookdev_lighting_artist",),
         skills=("blender-materials",),
     ),
     SurfaceLink(
@@ -67,7 +67,7 @@ LINKS = (
             "blender_execute_blender_code",
             "blender_look",
         ),
-        prompts=("blender-camera_lighting",),
+        prompts=("blender-lookdev_lighting_artist",),
         skills=("blender-camera-lighting",),
     ),
     SurfaceLink(
@@ -77,7 +77,7 @@ LINKS = (
             "blender_get_scene_info",
             "blender_look",
         ),
-        prompts=("blender-rig_animate",),
+        prompts=("blender-technical_animator",),
         skills=("blender-rig-animate",),
     ),
     SurfaceLink(
@@ -126,7 +126,7 @@ LINKS = (
             "blender_look",
             "blender_get_scene_info",
         ),
-        prompts=("blender-export_and_validate_kit",),
+        prompts=("blender-lookdev_lighting_artist",),
         skills=("blender-export-and-validate-kit",),
     ),
     SurfaceLink(

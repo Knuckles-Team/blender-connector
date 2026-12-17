@@ -13,6 +13,16 @@ Governing spec: [spec.md](spec.md).
 | T-007 | `CONN-BLENDER-CONNECTOR-CONTENT-R007` | `tests/test_content_drift.py::test_committed_content_matches_snapshot` | The offline gate passes as a subprocess against the committed content and fails on a drift. The live gate is an operator step on a host with the binary; a host without it records the gap. |
 | T-008 | `CONN-BLENDER-CONNECTOR-CONTENT-R008` | `tests/test_content_surfaces.py::test_the_kit_review_prompt_is_listed` | The server lists the prompt `blender-export_and_validate_kit`; the committed skill holds its four steps; the drift gate passes. |
 | T-009 | `CONN-BLENDER-CONNECTOR-CONTENT-R009` | `tests/test_ontology.py::test_scene_and_file_are_creative_works` | `blender.ttl` states `BlenderFile` and `Scene` as subclasses of the core `CreativeWork`. |
+| T-010 | `CONN-BLENDER-CONNECTOR-CONTENT-R011` | `tests/test_agent_rows.py` | The prompt `blender-assets` has exactly one row and the row names only tools the prompt holds. |
+| T-011 | `CONN-BLENDER-CONNECTOR-CONTENT-R012` | `tests/test_agent_rows.py` | The prompt `blender-build_scene` has exactly one row and the row names only tools the prompt holds. |
+| T-014 | `CONN-BLENDER-CONNECTOR-CONTENT-R015` | `tests/test_agent_rows.py` | The prompt `blender-generative_3d` has exactly one row and the row names only tools the prompt holds. |
+| T-015 | `CONN-BLENDER-CONNECTOR-CONTENT-R016` | `tests/test_agent_rows.py` | The prompt `blender-inspect_scene` has exactly one row and the row names only tools the prompt holds. |
+| T-016 | `CONN-BLENDER-CONNECTOR-CONTENT-R017` | `tests/test_agent_rows.py` | The prompt `blender-lookdev_lighting_artist` has exactly one row and the row names only tools the prompt holds. |
+| T-018 | `CONN-BLENDER-CONNECTOR-CONTENT-R019` | `tests/test_agent_rows.py` | The prompt `blender-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-019 | `CONN-BLENDER-CONNECTOR-CONTENT-R020` | `tests/test_agent_rows.py` | The prompt `blender-review_viewport` has exactly one row and the row names only tools the prompt holds. |
+| T-021 | `CONN-BLENDER-CONNECTOR-CONTENT-R022` | `tests/test_agent_rows.py` | The prompt `blender-scene_builder` has exactly one row and the row names only tools the prompt holds. |
+| T-022 | `CONN-BLENDER-CONNECTOR-CONTENT-R023` | `tests/test_agent_rows.py` | The prompt `blender-session_controls` has exactly one row and the row names only tools the prompt holds. |
+| T-023 | `CONN-BLENDER-CONNECTOR-CONTENT-R024` | `tests/test_agent_rows.py` | The prompt `blender-technical_animator` has exactly one row and the row names only tools the prompt holds. |
 
 ## Row test entries
 

@@ -152,7 +152,7 @@ app:use_case_materials a app:BlenderUseCase ;
     app:usesToolName "blender_execute_blender_code" ;
     app:usesToolName "blender_look" ;
     app:usesSkill "blender-materials" ;
-    app:hasPrompt "blender-materials" .
+    app:hasPrompt "blender-lookdev_lighting_artist" .
 
 app:contract_materials a app:ToolUseContract ;
     app:contractFor app:use_case_materials ;
@@ -165,7 +165,7 @@ app:use_case_camera_lighting a app:BlenderUseCase ;
     app:usesToolName "blender_execute_blender_code" ;
     app:usesToolName "blender_look" ;
     app:usesSkill "blender-camera-lighting" ;
-    app:hasPrompt "blender-camera_lighting" .
+    app:hasPrompt "blender-lookdev_lighting_artist" .
 
 app:contract_camera_lighting a app:ToolUseContract ;
     app:contractFor app:use_case_camera_lighting ;
@@ -179,7 +179,7 @@ app:use_case_rig_animate a app:BlenderUseCase ;
     app:usesToolName "blender_get_scene_info" ;
     app:usesToolName "blender_look" ;
     app:usesSkill "blender-rig-animate" ;
-    app:hasPrompt "blender-rig_animate" .
+    app:hasPrompt "blender-technical_animator" .
 
 app:contract_rig_animate a app:ToolUseContract ;
     app:contractFor app:use_case_rig_animate ;
@@ -249,7 +249,7 @@ app:use_case_export_and_validate_kit a app:BlenderUseCase ;
     app:usesToolName "blender_look" ;
     app:usesToolName "blender_get_scene_info" ;
     app:usesSkill "blender-export-and-validate-kit" ;
-    app:hasPrompt "blender-export_and_validate_kit" .
+    app:hasPrompt "blender-lookdev_lighting_artist" .
 
 app:contract_export_and_validate_kit a app:ToolUseContract ;
     app:contractFor app:use_case_export_and_validate_kit ;

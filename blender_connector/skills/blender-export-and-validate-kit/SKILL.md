@@ -90,5 +90,5 @@ Building the release kit, which runs headless with no add-on socket.
 
 ## Related
 
-- Router skill `blender`; prompt `blender-export_and_validate_kit`.
+- Router skill `blender`; prompt `blender-lookdev_lighting_artist`.
 - Refusals are reported to the operator and never retried past the recovery rows above.

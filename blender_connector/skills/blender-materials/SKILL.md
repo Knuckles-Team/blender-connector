@@ -81,5 +81,5 @@ Downloading a ready-made PBR texture set (use blender-assets with asset_type tex
 
 ## Related
 
-- Router skill `blender`; prompt `blender-materials`.
+- Router skill `blender`; prompt `blender-lookdev_lighting_artist`.
 - Refusals are reported to the operator and never retried past the recovery rows above.

@@ -38,12 +38,9 @@
   "prompts": [
     "blender-assets",
     "blender-build_scene",
-    "blender-camera_lighting",
     "blender-generative_3d",
     "blender-inspect_scene",
-    "blender-materials",
     "blender-review_viewport",
-    "blender-rig_animate",
     "blender-session_controls"
   ]
 }

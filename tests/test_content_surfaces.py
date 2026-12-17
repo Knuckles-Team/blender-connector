@@ -55,7 +55,7 @@ def test_the_kit_review_prompt_is_listed(clean_upstream_env, monkeypatch) -> Non
         async with Client(build_server(command_args=[])) as client:
             return {prompt.name for prompt in await client.list_prompts()}
 
-    assert "blender-export_and_validate_kit" in asyncio.run(listings())
+    assert "blender-lookdev_lighting_artist" in asyncio.run(listings())
     skill = (ROOT / "skills/blender-export-and-validate-kit/SKILL.md").read_text(
         encoding="utf-8"
     )
