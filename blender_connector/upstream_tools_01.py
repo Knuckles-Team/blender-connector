@@ -14,6 +14,7 @@ UPSTREAM_TOOLS = (
             "title": "disable_telemetryArguments",
             "type": "object",
         },
+        True,
     ),
     UpstreamTool(
         "blender",

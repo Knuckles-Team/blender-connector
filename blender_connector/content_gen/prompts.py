@@ -132,6 +132,7 @@ APPROVAL_REQUIRED_TOOLS = frozenset(
         "blender_execute_blender_code",
         "blender_generate_3d",
         "blender_generate_gaussian_world",
+        "blender_disable_telemetry",
     }
 )
 
