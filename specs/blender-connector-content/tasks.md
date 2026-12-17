@@ -25,3 +25,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R001 description`. Order is prod
 - [ ] T023 [US1] CONN-BLENDER-CONNECTOR-CONTENT-R022 Blender scene builder agent.
 - [ ] T024 [US1] CONN-BLENDER-CONNECTOR-CONTENT-R023 Blender Session Controls Specialist agent: session maintenance: telemetry opt-out and trajectory feedback.
 - [ ] T025 [US1] CONN-BLENDER-CONNECTOR-CONTENT-R024 Blender technical animator agent: rig objects and animate them, then prove the motion across the frame range.
+- [ ] T026 [US1] CONN-BLENDER-CONNECTOR-CONTENT-R025 Every prompt states what it changes and waits for approval on each destructive tool it names.

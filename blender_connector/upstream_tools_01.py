@@ -32,6 +32,7 @@ UPSTREAM_TOOLS = (
             "title": "execute_blender_codeArguments",
             "type": "object",
         },
+        destructive=True,
     ),
     UpstreamTool(
         "blender",
@@ -92,6 +93,7 @@ UPSTREAM_TOOLS = (
             "title": "generate_3dArguments",
             "type": "object",
         },
+        destructive=True,
     ),
     UpstreamTool(
         "blender",
@@ -138,6 +140,7 @@ UPSTREAM_TOOLS = (
             "title": "generate_gaussian_worldArguments",
             "type": "object",
         },
+        destructive=True,
     ),
     UpstreamTool(
         "blender",
