@@ -55,12 +55,40 @@ A maintainer updates `mcp-for-blender` and sees what changed before the next cli
 - **FR-005**: Generate a prompt per functionality. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R005`.
 - **FR-006**: Generate content from the committed tool snapshot. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R006`.
 - **FR-007**: Gate generated content against drift. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R007`.
+- **FR-008**: Blender Assets Specialist agent: search and import library assets into the scene. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R011`.
+- **FR-009**: Blender Build Scene Specialist agent: add, move and shape objects with Python executed inside Blender. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R012`.
+- **FR-010**: Blender Camera Lighting Specialist agent: place cameras and lights and set the world environment. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R013`.
+- **FR-011**: Blender Export And Validate Kit Specialist agent. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R014`.
+- **FR-012**: Blender Generative 3D Specialist agent: generate 3D content from text or images; these operations may cost credits. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R015`.
+- **FR-013**: Blender Inspect Scene Specialist agent. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R016`.
+- **FR-014**: Blender look-dev and lighting artist agent. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R017`.
+- **FR-015**: Blender Materials Specialist agent: author materials, textures and node graphs for objects. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R018`.
+- **FR-016**: Blender operator agent. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R019`.
+- **FR-017**: Blender Review Viewport Specialist agent: review the scene with viewport screenshots. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R020`.
+- **FR-018**: Blender Rig Animate Specialist agent: rig objects with armatures and animate actions and keyframes. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R021`.
+- **FR-019**: Blender scene builder agent. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R022`.
+- **FR-020**: Blender Session Controls Specialist agent: session maintenance: telemetry opt-out and trajectory feedback. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R023`.
+- **FR-021**: Blender technical animator agent: rig objects and animate them, then prove the motion across the frame range. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R024`.
 
 ## Success Criteria
 
 - **SC-001**: The skill, the ontology file and ten prompts exist and are listed by the server. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R001`, `CONN-BLENDER-CONNECTOR-CONTENT-R003`, `CONN-BLENDER-CONNECTOR-CONTENT-R004`, `CONN-BLENDER-CONNECTOR-CONTENT-R005`.
 - **SC-002**: Every snapshot tool belongs to at least one functionality. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R002`.
 - **SC-003**: Two generator runs give identical bytes. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R006`, `CONN-BLENDER-CONNECTOR-CONTENT-R007`.
+- **SC-004**: The prompt `blender-assets` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R011`.
+- **SC-005**: The prompt `blender-build_scene` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R012`.
+- **SC-006**: The prompt `blender-camera_lighting` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R013`.
+- **SC-007**: The prompt `blender-export_and_validate_kit` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R014`.
+- **SC-008**: The prompt `blender-generative_3d` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R015`.
+- **SC-009**: The prompt `blender-inspect_scene` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R016`.
+- **SC-010**: The prompt `blender-lookdev_lighting_artist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R017`.
+- **SC-011**: The prompt `blender-materials` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R018`.
+- **SC-012**: The prompt `blender-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R019`.
+- **SC-013**: The prompt `blender-review_viewport` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R020`.
+- **SC-014**: The prompt `blender-rig_animate` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R021`.
+- **SC-015**: The prompt `blender-scene_builder` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R022`.
+- **SC-016**: The prompt `blender-session_controls` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R023`.
+- **SC-017**: The prompt `blender-technical_animator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R024`.
 
 ## Assumptions
 
@@ -83,3 +111,17 @@ In scope: the rows of [requirements.md](requirements.md). The upstream registry 
 | FR-005 | `CONN-BLENDER-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
 | FR-006 | `CONN-BLENDER-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
 | FR-007 | `CONN-BLENDER-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
+| FR-008 | `CONN-BLENDER-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-010 | [test-spec.md](test-spec.md) |
+| FR-009 | `CONN-BLENDER-CONNECTOR-CONTENT-R012` | [plan.md](plan.md) | T-011 | [test-spec.md](test-spec.md) |
+| FR-010 | `CONN-BLENDER-CONNECTOR-CONTENT-R013` | [plan.md](plan.md) | T-012 | [test-spec.md](test-spec.md) |
+| FR-011 | `CONN-BLENDER-CONNECTOR-CONTENT-R014` | [plan.md](plan.md) | T-013 | [test-spec.md](test-spec.md) |
+| FR-012 | `CONN-BLENDER-CONNECTOR-CONTENT-R015` | [plan.md](plan.md) | T-014 | [test-spec.md](test-spec.md) |
+| FR-013 | `CONN-BLENDER-CONNECTOR-CONTENT-R016` | [plan.md](plan.md) | T-015 | [test-spec.md](test-spec.md) |
+| FR-014 | `CONN-BLENDER-CONNECTOR-CONTENT-R017` | [plan.md](plan.md) | T-016 | [test-spec.md](test-spec.md) |
+| FR-015 | `CONN-BLENDER-CONNECTOR-CONTENT-R018` | [plan.md](plan.md) | T-017 | [test-spec.md](test-spec.md) |
+| FR-016 | `CONN-BLENDER-CONNECTOR-CONTENT-R019` | [plan.md](plan.md) | T-018 | [test-spec.md](test-spec.md) |
+| FR-017 | `CONN-BLENDER-CONNECTOR-CONTENT-R020` | [plan.md](plan.md) | T-019 | [test-spec.md](test-spec.md) |
+| FR-018 | `CONN-BLENDER-CONNECTOR-CONTENT-R021` | [plan.md](plan.md) | T-020 | [test-spec.md](test-spec.md) |
+| FR-019 | `CONN-BLENDER-CONNECTOR-CONTENT-R022` | [plan.md](plan.md) | T-021 | [test-spec.md](test-spec.md) |
+| FR-020 | `CONN-BLENDER-CONNECTOR-CONTENT-R023` | [plan.md](plan.md) | T-022 | [test-spec.md](test-spec.md) |
+| FR-021 | `CONN-BLENDER-CONNECTOR-CONTENT-R024` | [plan.md](plan.md) | T-023 | [test-spec.md](test-spec.md) |
