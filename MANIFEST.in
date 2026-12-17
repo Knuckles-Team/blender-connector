@@ -11,6 +11,6 @@ graft scripts
 graft tests
 graft docs
 graft specs
-include mkdocs.yml pytest.ini .bumpversion.cfg
+include mkdocs.yml pytest.ini
 global-exclude __pycache__ *.py[cod]
 recursive-include blender_connector *.py *.json *.md *.yaml *.yml *.ttl
