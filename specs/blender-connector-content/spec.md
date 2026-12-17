@@ -65,6 +65,7 @@ A maintainer updates `mcp-for-blender` and sees what changed before the next cli
 - **FR-019**: Blender scene builder agent. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R022`.
 - **FR-020**: Blender Session Controls Specialist agent: session maintenance: telemetry opt-out and trajectory feedback. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R023`.
 - **FR-021**: Blender technical animator agent: rig objects and animate them, then prove the motion across the frame range. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R024`.
+- **FR-022**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R025`.
 
 ## Success Criteria
 
@@ -81,6 +82,7 @@ A maintainer updates `mcp-for-blender` and sees what changed before the next cli
 - **SC-015**: The prompt `blender-scene_builder` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R022`.
 - **SC-016**: The prompt `blender-session_controls` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R023`.
 - **SC-017**: The prompt `blender-technical_animator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R024`.
+- **SC-018**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-BLENDER-CONNECTOR-CONTENT-R025`.
 
 ## Assumptions
 
@@ -113,3 +115,4 @@ In scope: the rows of [requirements.md](requirements.md). The upstream registry 
 | FR-019 | `CONN-BLENDER-CONNECTOR-CONTENT-R022` | [plan.md](plan.md) | T-021 | [test-spec.md](test-spec.md) |
 | FR-020 | `CONN-BLENDER-CONNECTOR-CONTENT-R023` | [plan.md](plan.md) | T-022 | [test-spec.md](test-spec.md) |
 | FR-021 | `CONN-BLENDER-CONNECTOR-CONTENT-R024` | [plan.md](plan.md) | T-023 | [test-spec.md](test-spec.md) |
+| FR-022 | `CONN-BLENDER-CONNECTOR-CONTENT-R025` | plan.md Production caller chain | T-024 | tests/test_prompt_approval.py::test_every_prompt_waits_for_approval_on_the_destructive_tools_it_names |

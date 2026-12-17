@@ -73,7 +73,8 @@ def _prompt(
     directive += (
         "On failure follow the recovery table of the skill "
         f"`{skill_name(app, functionality.name)}`; report a refusal payload when a tool "
-        "refuses and never retry past a refusal."
+        "refuses and never retry past a refusal. "
+        + _approval_paragraph(_gated_named(namespaced, directive), _READS)
     )
     return {
         "task": f"{app}-{functionality.name}",
@@ -113,9 +114,7 @@ def _prompt(
                 "writes": list(functionality.writes),
             },
             "guardrails": {
-                "approval_required": [
-                    t for t in namespaced if t in APPROVAL_REQUIRED_TOOLS
-                ],
+                "approval_required": _gated_named(namespaced, directive),
                 "never": list(source.agent_never),
             },
             "outputs": list(source.agent_outputs),
@@ -126,8 +125,56 @@ def _prompt(
     }
 
 
-#: The one tool that runs arbitrary Python in the live session.
-APPROVAL_REQUIRED_TOOLS = frozenset({"blender_execute_blender_code"})
+#: The tool that runs arbitrary Python in the live session and the two that spend
+#: credits at a paid external generator. The connector declares all three destructive.
+APPROVAL_REQUIRED_TOOLS = frozenset(
+    {
+        "blender_execute_blender_code",
+        "blender_generate_3d",
+        "blender_generate_gaussian_world",
+        "blender_disable_telemetry",
+    }
+)
+
+
+def _gated_named(namespaced: list[str], text: str) -> list[str]:
+    """The gated tools a prompt lists or tells the agent to call in its steps."""
+    named = [t for t in namespaced if t in APPROVAL_REQUIRED_TOOLS]
+    for tool in sorted(APPROVAL_REQUIRED_TOOLS):
+        if tool not in named and f"`{tool}`" in text:
+            named.append(tool)
+    return named
+
+
+def _approval_paragraph(gated: list[str], reads: str) -> str:
+    """What the prompt changes, what it shows first and what waits for approval."""
+    head = "Changes and approval:"
+    if not gated:
+        return (
+            f"{head} {reads} It changes only the open Blender scene, saved as a "
+            "working copy first; it sends, publishes, deletes, pays and runs "
+            "no code."
+        )
+    kinds = []
+    code = [f"`{t}`" for t in gated if t == "blender_execute_blender_code"]
+    paid = [f"`{t}`" for t in gated if t != "blender_execute_blender_code"]
+    if code:
+        kinds.append(f"running code in the live session ({', '.join(code)})")
+    if paid:
+        kinds.append(f"spending credits at a paid generator ({', '.join(paid)})")
+    return (
+        f"{head} {reads} Before any of these it shows the person what will "
+        "happen (the target, the content and the effect) and waits for their "
+        f"approval: {'; '.join(kinds)}. Sending, publishing, deleting, paying "
+        "and running commands never proceed without it."
+    )
+
+
+_READS = (
+    "It builds and edits the open scene in a working copy, which runs freely; "
+    "overwriting the original .blend file or an existing exported file never "
+    "happens without the person's approval."
+)
 
 
 def _agent_kind(role) -> dict[str, str]:
@@ -157,7 +204,8 @@ def _role_prompt(
         "error-recovery table on failure. Skills: "
         + ", ".join(f"`{s}`" for s in skills)
         + ". Require approval before any tool listed under approval_required, "
-        "save the .blend file before running code, and report every result."
+        "save the .blend file before running code, and report every result. "
+        + _approval_paragraph(_gated_named(tools, ""), _READS)
     )
     return {
         "task": f"{app}-{role.name}",
@@ -188,7 +236,14 @@ def _role_prompt(
             "skills": skills,
             "data": {"reads": list(role.reads), "writes": list(role.writes)},
             "guardrails": {
-                "approval_required": list(role.approval_required),
+                "approval_required": [
+                    *role.approval_required,
+                    *(
+                        t
+                        for t in _gated_named(tools, "")
+                        if t not in role.approval_required
+                    ),
+                ],
                 "never": list(role.never),
             },
             "outputs": list(role.outputs),

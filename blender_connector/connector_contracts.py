@@ -191,3 +191,9 @@ ROLES = (
         description="Rig objects and animate them, then prove the motion across the frame range.",
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "blender_disable_telemetry": "destructive",
+}
