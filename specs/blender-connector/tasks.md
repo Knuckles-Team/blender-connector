@@ -25,5 +25,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R001 description`. Order is prod
 - [ ] T019 [US5] CONN-BLENDER-CONNECTOR-R019 The deployment guide documents the images, the compose bundle, secrets and the viewer.
 - [x] T020 [US5] CONN-BLENDER-CONNECTOR-R020 The connector runs on the current SDK line.
 - [x] T021 [US5] CONN-BLENDER-CONNECTOR-R021 The add-on socket risk is documented.
-- [x] T022 [US1] CONN-BLENDER-CONNECTOR-R022 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [x] T022 [US1] CONN-BLENDER-CONNECTOR-R022 Run on the scion-sdk the connector declares: bind the installed-version test.
 - [ ] T023 [US1] CONN-BLENDER-CONNECTOR-R023 Scene frame anchors serve as one bounded typed read: the native tool, the fixed read script and the bound tests.
