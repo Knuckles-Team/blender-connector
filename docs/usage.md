@@ -31,6 +31,43 @@ missing socket usually means Blender is not running with the addon
 enabled. `registry_status` reports the upstream's registry state and
 refusal code.
 
+## Skills and prompts
+
+The connector serves packaged skills (the router `blender` first):
+
+| Skill | Use it to |
+|---|---|
+| `blender` | Router: pick the functionality skill. |
+| `blender-inspect-scene` | Report status and scene facts. |
+| `blender-build-scene` | Add, move and shape objects with Python. |
+| `blender-materials` | Author materials and node graphs. |
+| `blender-camera-lighting` | Cameras, lights, world, render device. |
+| `blender-rig-animate` | Armatures, keyframes and actions. |
+| `blender-review-viewport` | Review with viewport and rendered looks. |
+| `blender-assets` | Search and import library assets. |
+| `blender-generative-3d` | Generate models and worlds. |
+| `blender-session-controls` | Telemetry opt-out and feedback. |
+| `blender-export-and-validate-kit` | Build one asset-kit family in the live session, export it as GLB and report triangle counts, LOD nodes and sockets. |
+
+Each skill gives numbered steps with a check per step, concrete tool arguments,
+an error-recovery table, and when to use it and when not to. Prompts are served
+for the functionalities plus an operator and three role prompts: `blender-operator`,
+`blender-scene_builder`, `blender-lookdev_lighting_artist` and
+`blender-technical_animator`.
+
+## Security: the add-on socket
+
+The Blender add-on's socket takes commands with no authentication, and
+`blender_execute_blender_code` runs any Python in the Blender session. Whoever
+reaches the socket controls the session and everything the Blender user can
+read. So:
+
+- Keep the socket on the loopback address (`BLENDER_HOST` stays `localhost` or `127.0.0.1`).
+- Run the connector on the same host as Blender (or in the same network namespace); it never opens a second socket to Blender.
+- Do not expose the socket through a gateway, port forward or container port mapping.
+- Run Blender as a dedicated user with no access to credentials.
+- Let callers reach the connector only through an authenticated, admitted route.
+
 ## Governance
 
 - The child environment is clean: only `SCION_UPSTREAMS_INHERIT_ENV`
