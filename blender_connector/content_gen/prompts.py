@@ -259,6 +259,8 @@ def render_prompts(source: BlenderSource, snapshot: ToolSnapshot) -> Mapping[str
     rendered: dict[str, str] = {}
     for functionality in source.functionalities:
         _check_tools(source.app, functionality.tools, snapshot)
+        if functionality.served_by:
+            continue
         name = f"{source.app}-{functionality.name}.json"
         rendered[name] = _dump(_prompt(source, functionality, snapshot))
     for role in source.roles:

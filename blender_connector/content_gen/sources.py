@@ -60,6 +60,12 @@ class Functionality:
     recovery: tuple[Recovery, ...] = field(default_factory=tuple)
     reads: tuple[str, ...] = field(default_factory=tuple)
     writes: tuple[str, ...] = field(default_factory=tuple)
+    served_by: str = ""
+
+    @property
+    def prompt_name(self) -> str:
+        """The prompt that serves this use case: its own, or the role agent named."""
+        return self.served_by or self.name
 
 
 @dataclass(frozen=True)
@@ -177,6 +183,7 @@ def _functionalities(document) -> tuple[Functionality, ...]:
             recovery=_recovery(item.get("recovery", [])),
             reads=_strs(item.get("reads", [])),
             writes=_strs(item.get("writes", [])),
+            served_by=str(item.get("served_by", "")),
         )
         for item in _named_items(document, "functionality")
     )

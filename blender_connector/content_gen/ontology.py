@@ -163,7 +163,7 @@ def render_ontology(source: BlenderSource, snapshot: ToolSnapshot) -> str:
         for tool in func.tools:
             lines.append(f'    app:usesToolName "{_tool_ref(app, tool)}" ;')
         lines.append(f'    app:usesSkill "{skill_name(app, func.name)}" ;')
-        lines.append(f'    app:hasPrompt "{app}-{func.name}" ;')
+        lines.append(f'    app:hasPrompt "{app}-{func.prompt_name}" ;')
         lines[-1] = lines[-1].rstrip(" ;") + " ."
         lines.append("")
         lines.append(f"app:contract_{_slug(func.name)} a app:ToolUseContract ;")
