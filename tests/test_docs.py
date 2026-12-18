@@ -1,4 +1,4 @@
-"""CONN-BLENDER-CONNECTOR-R021: the add-on socket risk is documented."""
+"""CONN-BLENDER-CONNECTOR-R021: the add-on socket risk is documented in the usage page and the skill."""
 
 from __future__ import annotations
 
@@ -18,10 +18,10 @@ RULES = (
 )
 
 
-def test_readme_and_skill_state_the_addon_socket_risk() -> None:
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "## Security: the add-on socket" in readme
-    section = readme.split("## Security: the add-on socket", 1)[1].split("\n## ", 1)[0]
+def test_docs_and_skill_state_the_addon_socket_risk() -> None:
+    usage = (ROOT / "docs" / "usage.md").read_text(encoding="utf-8")
+    assert "## Security: the add-on socket" in usage
+    section = usage.split("## Security: the add-on socket", 1)[1].split("\n## ", 1)[0]
     skill = (ROOT / "blender_connector/skills/blender/SKILL.md").read_text(
         encoding="utf-8"
     )

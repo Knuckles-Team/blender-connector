@@ -62,11 +62,11 @@ The Blender add-on's socket takes commands with no authentication, and
 reaches the socket controls the session and everything the Blender user can
 read. So:
 
-- Keep the socket on the loopback address (`BLENDER_HOST` stays `localhost` or `127.0.0.1`).
-- Run the connector on the same host as Blender (or in the same network namespace); it never opens a second socket to Blender.
-- Do not expose the socket through a gateway, port forward or container port mapping.
-- Run Blender as a dedicated user with no access to credentials.
-- Let callers reach the connector only through an authenticated, admitted route.
+- The socket must listen on the loopback address only (`BLENDER_HOST` stays `localhost` or `127.0.0.1`).
+- The connector must run on the same host as Blender; it never opens a second socket to Blender.
+- No gateway, port forward or container port mapping may expose the socket.
+- Blender should run as a dedicated user with no access to credentials.
+- Callers reach the connector only through Arbora `fleet.call`, which applies admission and scopes.
 
 ## Governance
 

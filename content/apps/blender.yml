@@ -158,6 +158,7 @@ functionality:
         fix: "Print `[o.name for o in bpy.context.selected_objects]` before acting and address objects by name from `bpy.data.objects`."
 
   - name: materials
+    served_by: lookdev_lighting_artist
     description: "Author materials, textures and node graphs for objects."
     use_when: "Creating or editing a material, wiring a shader node graph, assigning a material to an object, or setting texture inputs."
     not_for: "Downloading a ready-made PBR texture set (use blender-assets with asset_type textures)."
@@ -193,6 +194,7 @@ functionality:
         fix: "Assign it to an object or set `mat.use_fake_user = True`."
 
   - name: camera_lighting
+    served_by: lookdev_lighting_artist
     description: "Place cameras and lights and set the world environment."
     use_when: "Adding or aiming a camera, adding lights, setting exposure or the world background, or choosing the render engine and device."
     not_for: "Importing an HDRI from a library (use blender-assets with polyhaven hdris) or inspecting without changing (use blender-inspect-scene)."
@@ -228,6 +230,7 @@ functionality:
         fix: "Set `scene.cycles.device = 'GPU'` in a script (allowed) and ask the operator to enable the CUDA devices in the host's Blender startup or preferences; otherwise accept CPU rendering."
 
   - name: rig_animate
+    served_by: technical_animator
     description: "Rig objects with armatures and animate actions and keyframes."
     use_when: "Creating an armature, parenting a mesh to bones, posing, setting keyframes or an action, or changing the frame range."
     not_for: "Static scene layout (use blender-build-scene) or reviewing the motion only (use blender-review-viewport with frames)."
@@ -413,6 +416,7 @@ functionality:
         fix: "Use exactly one of those values and put the user's words in `correction_text`."
 
   - name: export_and_validate_kit
+    served_by: lookdev_lighting_artist
     description: "Build one asset-kit family in the live session from its kit script, export it as GLB, and report its triangle counts, LOD nodes and sockets."
     use_when: "A person reviews one generated asset family by eye before a kit release."
     not_for: "Building the release kit, which runs headless with no add-on socket."

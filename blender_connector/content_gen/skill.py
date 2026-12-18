@@ -231,7 +231,7 @@ def render_functionality_skill(
         "",
         "## Related",
         "",
-        f"- Router skill `{app}`; prompt `{app}-{func.name}`.",
+        f"- Router skill `{app}`; prompt `{app}-{func.served_by or func.name}`.",
         "- Refusals are reported to the operator and never retried past the "
         "recovery rows above.",
         "",
