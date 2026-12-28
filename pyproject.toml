@@ -46,6 +46,9 @@ served_paths = ["blender_connector"]
 # Container images, rendered by the shared pipeline (the repository commits no Dockerfile).
 # The connector image runs the pinned upstream in its own virtual environment: it pins an older
 # MCP library than the connector SDK, so only its command is linked onto PATH.
+[tool.pipelines.connector]
+vendored = ["blender_connector/content/vendor/blender-skills"]
+
 [tool.pipelines.container]
 extra_stages = [
   """FROM builder-base AS upstream
@@ -113,6 +116,8 @@ include-package-data = true
 [tool.ruff]
 line-length = 88
 target-version = "py312"
+# Third-party files kept byte-identical to their source; the digest lock holds them.
+extend-exclude = ["blender_connector/content/vendor"]
 
 [tool.mypy]
 python_version = "3.12"
@@ -136,5 +141,14 @@ ignore = [ "E402", "E501", "B008",]
 where = [ ".",]
 include = ["blender_connector*"]
 
+# Every module of the package except the vendored files; tests/test_content_vendor.py holds the list complete.
 [tool.complexity]
 census = true
+census_paths = [
+  "blender_connector/__init__.py", "blender_connector/__main__.py", "blender_connector/connector_contracts.py",
+  "blender_connector/content_gen", "blender_connector/contracts_01.py", "blender_connector/contracts_02.py",
+  "blender_connector/mcp", "blender_connector/mcp_server.py", "blender_connector/ontology",
+  "blender_connector/probe.py", "blender_connector/prompts", "blender_connector/skills",
+  "blender_connector/upstream_tools_01.py", "blender_connector/upstream_tools_02.py",
+  "blender_connector/upstreams.py",
+]

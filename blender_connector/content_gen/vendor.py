@@ -51,9 +51,7 @@ def load_vendor_lock(path: Path) -> VendorLock:
     try:
         doc = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        raise ContentError(
-            CONTENT_VENDOR_MISSING, f"lock unreadable: {path}"
-        ) from exc
+        raise ContentError(CONTENT_VENDOR_MISSING, f"lock unreadable: {path}") from exc
     try:
         return VendorLock(
             upstream=doc["upstream"],
@@ -66,9 +64,7 @@ def load_vendor_lock(path: Path) -> VendorLock:
             files=tuple(VendorFile(**entry) for entry in doc["files"]),
         )
     except (KeyError, TypeError) as exc:
-        raise ContentError(
-            CONTENT_VENDOR_MISSING, f"lock incomplete: {exc}"
-        ) from exc
+        raise ContentError(CONTENT_VENDOR_MISSING, f"lock incomplete: {exc}") from exc
 
 
 def verify_vendor_lock(vendor_dir: Path, lock: VendorLock) -> None:
