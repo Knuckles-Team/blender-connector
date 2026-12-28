@@ -77,6 +77,24 @@ Building the release kit, which runs headless with no add-on socket.
      ```
 
    - Verify: Zero non-manifold edges.
+5. **Run the absorbed asset-QA check on the family: put the vendor directory on `sys.path`, import `qa_check` and run it with the `game` profile on the meshes of the scene step 1 cleared and step 2 built.**
+   - Tool: `blender_execute_blender_code`
+   - Arguments:
+
+     ```json
+     {"code": "import sys\nsys.path.insert(0, \"<vendor_dir>/blender-asset-qa/scripts\")\nimport qa_check\nresult = qa_check.run(profile=\"game\")\nprint(\"QA\", result[\"pass\"], result[\"errors\"])"}
+     ```
+
+   - Verify: The output reads `QA True` with an empty errors list.
+6. **Verify the exported GLB by re-importing it in a clean background Blender with the absorbed export-pipelines check.**
+   - Tool: `blender_execute_blender_code`
+   - Arguments:
+
+     ```json
+     {"code": "import subprocess, bpy\nproc = subprocess.run([bpy.app.binary_path, \"-b\", \"--factory-startup\", \"-P\", \"<vendor_dir>/blender-export-pipelines/scripts/check_export.py\", \"--\", \"--file\", \"<temp_path>.glb\", \"--require\", \"uv\", \"materials\"], capture_output=True, text=True)\nprint(proc.stdout)\nassert proc.returncode == 0, proc.stderr"}
+     ```
+
+   - Verify: The marked report line reads `"pass":true`; a non-zero exit or `"pass":false` fails the review.
 
 ## Failure recovery
 
@@ -84,6 +102,9 @@ Building the release kit, which runs headless with no add-on socket.
 |---|---|---|
 | The stage module cannot be imported | The kit path is wrong | Correct `<kit_dir>` and the module name the caller gave, then repeat step 1. |
 | A triangle count is over budget | The family fails the kit gate | Change the stage script and rebuild; never hand-edit the generated geometry. |
+| The asset-QA check reports errors | The family carries a geometry defect the kit gate should have caught | Fix the stage module and rebuild the family; never hand-edit the reviewed geometry. |
+| The re-import report reads pass false | The delivered GLB lost UVs, materials or geometry on export | Fix the exporter or the family, re-export and repeat the verification. |
+| <vendor_dir> cannot be resolved | The caller did not name the connector vendor directory | Resolve `<vendor_dir>` to the installed `blender_connector/content/vendor/blender-skills` directory the router skill names. |
 | `handshake` returns `ready: false`, or a `blender_*` call times out | Blender is not running, the add-on server is stopped, or the host and port do not match the running instance | Start Blender, open the 3D viewport sidebar (N), tab `MCP for Blender`, press `Start MCP Server`; then re-run `handshake` and confirm the port equals `BLENDER_PORT`. |
 | `registry_status` shows the `blender` upstream `Backoff` with `UPSTREAM_SPAWN_FAILED` | The `mcp-for-blender` binary is not on the connector's PATH | Install it with `uv tool install mcp-for-blender` on the connector host, then call `registry_status` again. `handshake` reports `command_found`. |
 | No `blender_*` tools are listed | The `blender` namespace was deactivated or lazy activation is on | Call `registry_activate` with the namespace `blender`, then list tools again. |

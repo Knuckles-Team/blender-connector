@@ -442,6 +442,14 @@ functionality:
         tool: get_scene_info
         args: '{"root": "<family_root>", "fields": ["topology"]}'
         check: "Zero non-manifold edges."
+      - do: "Run the absorbed asset-QA check on the family: put the vendor directory on `sys.path`, import `qa_check` and run it with the `game` profile on the meshes of the scene step 1 cleared and step 2 built."
+        tool: execute_blender_code
+        args: '{"code": "import sys\nsys.path.insert(0, \"<vendor_dir>/blender-asset-qa/scripts\")\nimport qa_check\nresult = qa_check.run(profile=\"game\")\nprint(\"QA\", result[\"pass\"], result[\"errors\"])"}'
+        check: "The output reads `QA True` with an empty errors list."
+      - do: "Verify the exported GLB by re-importing it in a clean background Blender with the absorbed export-pipelines check."
+        tool: execute_blender_code
+        args: '{"code": "import subprocess, bpy\nproc = subprocess.run([bpy.app.binary_path, \"-b\", \"--factory-startup\", \"-P\", \"<vendor_dir>/blender-export-pipelines/scripts/check_export.py\", \"--\", \"--file\", \"<temp_path>.glb\", \"--require\", \"uv\", \"materials\"], capture_output=True, text=True)\nprint(proc.stdout)\nassert proc.returncode == 0, proc.stderr"}'
+        check: "The marked report line reads `\"pass\":true`; a non-zero exit or `\"pass\":false` fails the review."
     recovery:
       - symptom: "The stage module cannot be imported"
         cause: "The kit path is wrong"
@@ -449,6 +457,15 @@ functionality:
       - symptom: "A triangle count is over budget"
         cause: "The family fails the kit gate"
         fix: "Change the stage script and rebuild; never hand-edit the generated geometry."
+      - symptom: "The asset-QA check reports errors"
+        cause: "The family carries a geometry defect the kit gate should have caught"
+        fix: "Fix the stage module and rebuild the family; never hand-edit the reviewed geometry."
+      - symptom: "The re-import report reads pass false"
+        cause: "The delivered GLB lost UVs, materials or geometry on export"
+        fix: "Fix the exporter or the family, re-export and repeat the verification."
+      - symptom: "<vendor_dir> cannot be resolved"
+        cause: "The caller did not name the connector vendor directory"
+        fix: "Resolve `<vendor_dir>` to the installed `blender_connector/content/vendor/blender-skills` directory the router skill names."
 
 # Guardrails and outputs every functionality prompt carries as an agent
 # definition (CONN-BLENDER-CONNECTOR-R020).

@@ -126,7 +126,7 @@ dev = [
 ]
 
 [tool.setuptools.package-data]
-blender_connector = [ "mcp_config.json", "prompts/**", "skills/**", "ontology/**", ]
+blender_connector = [ "mcp_config.json", "prompts/**", "skills/**", "ontology/**", "content/**", ]
 
 [tool.ruff.lint]
 select = [ "E", "F", "I", "UP", "B",]

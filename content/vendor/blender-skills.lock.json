@@ -1,0 +1,187 @@
+{
+  "upstream": "https://github.com/EL4CTEO/blender-skills",
+  "revision": "d26a1324ab74b5e1b952b1f7d5e776231d3aae8e",
+  "version": "2.1.3",
+  "licence": "MIT",
+  "copyright": "Copyright (c) 2026 EL4CTEO",
+  "package_dir": "blender_connector/content/vendor/blender-skills",
+  "skills": [
+    {
+      "name": "blender-core",
+      "provides": "the run_in_blender.py runner and the bpy patterns the review code rests on",
+      "entry": "blender-core/scripts/run_in_blender.py"
+    },
+    {
+      "name": "blender-export-pipelines",
+      "provides": "the GLB export verified by re-import in a clean background Blender",
+      "entry": "blender-export-pipelines/scripts/check_export.py"
+    },
+    {
+      "name": "blender-asset-qa",
+      "provides": "the asset QA: topology, UVs, weights, materials and transforms",
+      "entry": "blender-asset-qa/scripts/qa_check.py"
+    },
+    {
+      "name": "blender-game-optimization",
+      "provides": "the budget report: triangles, draw calls, textures and VRAM per platform",
+      "entry": "blender-game-optimization/scripts/mesh_stats.py"
+    }
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": "blender-asset-qa/SKILL.md",
+      "sha256": "6e7e2389e947932787c9a42d953add004822e45ab408c976adc081ddd428b824",
+      "bytes": 5140
+    },
+    {
+      "path": "blender-asset-qa/agents/openai.yaml",
+      "sha256": "837f2e55d91f10055cf7704fac247527306aaa55d071d7da97f77b172892923a",
+      "bytes": 247
+    },
+    {
+      "path": "blender-asset-qa/scripts/_bpyx.py",
+      "sha256": "625f34054e3888603230ee144815790190bd21153af5f38b5cd9f272c3c620a3",
+      "bytes": 20105
+    },
+    {
+      "path": "blender-asset-qa/scripts/qa_check.py",
+      "sha256": "1556334125ee01630a0a50a262a5d1cf1ca61aa904fff647bd6037fd27c8973f",
+      "bytes": 21905
+    },
+    {
+      "path": "blender-asset-qa/scripts/review_shots.py",
+      "sha256": "4abf32b5926fc78097d2a252afac55dcbfbe200eabd471b669dbfed957bde703",
+      "bytes": 9332
+    },
+    {
+      "path": "blender-core/SKILL.md",
+      "sha256": "0114048df5f30a13ad445c08250dd1887b6e566aaaa3c1685b9b6a7c61b58e10",
+      "bytes": 8357
+    },
+    {
+      "path": "blender-core/agents/openai.yaml",
+      "sha256": "3025678f5cd3e031e3c4b80ef4ca4e2416e849e3977fbf3a4a01e810ffce1dbe",
+      "bytes": 240
+    },
+    {
+      "path": "blender-core/references/api-changes-5x.md",
+      "sha256": "8903912b6bda5e40e5c84debb422d907719b138f584910ae30c1fa1ad3910d5d",
+      "bytes": 11225
+    },
+    {
+      "path": "blender-core/references/bpy-patterns.md",
+      "sha256": "db076119575c59102a916e5cfa24e082fc271e043b6e45acbd505aaa311891ae",
+      "bytes": 7762
+    },
+    {
+      "path": "blender-core/references/workflows.md",
+      "sha256": "47a94e3b46a2a8e2652b4da956807837ad075acfda3245ed9013cda85b0d7027",
+      "bytes": 4941
+    },
+    {
+      "path": "blender-core/scripts/_bpyx.py",
+      "sha256": "625f34054e3888603230ee144815790190bd21153af5f38b5cd9f272c3c620a3",
+      "bytes": 20105
+    },
+    {
+      "path": "blender-core/scripts/env_report.py",
+      "sha256": "56dd4bc57d19ccadebd08b78b441deb66c64347e6a2a8dce5d7c178b110175ea",
+      "bytes": 3810
+    },
+    {
+      "path": "blender-core/scripts/run_in_blender.py",
+      "sha256": "e4100b1ea148bebaf0212b6cb23323cc6cca4e4c7b9bb743285929f7b2a25880",
+      "bytes": 15824
+    },
+    {
+      "path": "blender-core/scripts/skill_aliases.txt",
+      "sha256": "8eb684272aed2a1a77dd64d4f1fb06bab6eea1707ee60b0376f47c3c4447c7aa",
+      "bytes": 165
+    },
+    {
+      "path": "blender-export-pipelines/SKILL.md",
+      "sha256": "4b3ca7d2478b5291d8cf14f6e5a3bf099b22cbcf1786b2d9492359408f8e9d26",
+      "bytes": 5410
+    },
+    {
+      "path": "blender-export-pipelines/agents/openai.yaml",
+      "sha256": "bb3e5d7c01e17429f224b44c70f17df71dd0f42a7aff3175c74f8fd250c458eb",
+      "bytes": 265
+    },
+    {
+      "path": "blender-export-pipelines/references/godot-web.md",
+      "sha256": "c9efd058d90279a62144efcbbdbec4ed4aa0b753759599e2ceabc67774e12132",
+      "bytes": 3031
+    },
+    {
+      "path": "blender-export-pipelines/references/roblox.md",
+      "sha256": "6f0f207c484d7f18cbfbd99f155699b93611a4270719051714f4432ec3bda675",
+      "bytes": 4407
+    },
+    {
+      "path": "blender-export-pipelines/references/unity.md",
+      "sha256": "305c60baf0955642d21bdb315a70ef3aa695622f23fe90c2d08aa7d4d7d1f33e",
+      "bytes": 2358
+    },
+    {
+      "path": "blender-export-pipelines/references/unreal.md",
+      "sha256": "426ee74fd6ea4b17bb995a2fe9e3a325a15680b2fd941aa3de618f1a4f56c5e9",
+      "bytes": 3483
+    },
+    {
+      "path": "blender-export-pipelines/references/verify-delivery.md",
+      "sha256": "a7ce665d311bc722b74c58157e74e185a64aa4059a31253d6515ad513dfe74a6",
+      "bytes": 5901
+    },
+    {
+      "path": "blender-export-pipelines/scripts/_bpyx.py",
+      "sha256": "625f34054e3888603230ee144815790190bd21153af5f38b5cd9f272c3c620a3",
+      "bytes": 20105
+    },
+    {
+      "path": "blender-export-pipelines/scripts/check_export.py",
+      "sha256": "d9f31444456f5092e908d7624ca09e52ed984ac481ed2a64636018e14dc2fed8",
+      "bytes": 17474
+    },
+    {
+      "path": "blender-export-pipelines/scripts/export_asset.py",
+      "sha256": "fd0445ed3078e02a82a59098ce5acc5acb046032995d2bf1679d5aa80cdb7226",
+      "bytes": 13501
+    },
+    {
+      "path": "blender-game-optimization/SKILL.md",
+      "sha256": "c2c69a99de261b58ae37606d25724e58ccc6de8a4be1b41e6353f29c762895b5",
+      "bytes": 4575
+    },
+    {
+      "path": "blender-game-optimization/agents/openai.yaml",
+      "sha256": "6b476f75e7ccdd3c54fc3fc03d48b0b7502000a5294fbf1d90edfb800928e45d",
+      "bytes": 269
+    },
+    {
+      "path": "blender-game-optimization/scripts/_bpyx.py",
+      "sha256": "625f34054e3888603230ee144815790190bd21153af5f38b5cd9f272c3c620a3",
+      "bytes": 20105
+    },
+    {
+      "path": "blender-game-optimization/scripts/make_lods.py",
+      "sha256": "ef26a5bdf3d9db7d262be187e65988250b063763875b1ffc1edd736c50b16b6c",
+      "bytes": 7900
+    },
+    {
+      "path": "blender-game-optimization/scripts/mesh_stats.py",
+      "sha256": "53b23e4d23e9fbfc11d1f274e224009e57601bd958df3e77c4b7439034d21ba7",
+      "bytes": 5928
+    },
+    {
+      "path": "shared/_bpyx.py",
+      "sha256": "625f34054e3888603230ee144815790190bd21153af5f38b5cd9f272c3c620a3",
+      "bytes": 20105
+    }
+  ]
+}

@@ -27,6 +27,7 @@ from blender_connector.content_gen.sources import (
     first_sentence,
     skill_name,
 )
+from blender_connector.content_gen.vendor import VendorLock
 
 
 def _check_tools(app: str, tools, snapshot: ToolSnapshot) -> None:
@@ -87,7 +88,9 @@ def _frontmatter(name: str, description: str, tags: list[str]) -> list[str]:
     ]
 
 
-def render_skill(source: BlenderSource, snapshot: ToolSnapshot) -> str:
+def render_skill(
+    source: BlenderSource, snapshot: ToolSnapshot, vendor: VendorLock | None = None
+) -> str:
     """The Markdown text of the router skill ``skills/blender/SKILL.md``."""
     app = source.app
     for func in source.functionalities:
@@ -161,6 +164,23 @@ def render_skill(source: BlenderSource, snapshot: ToolSnapshot) -> str:
         for func in source.functionalities:
             lines.append(
                 f"| `{skill_name(app, func.name)}` | {_cell(func.description)} |"
+            )
+    if vendor is not None:
+        lines += ["", "## Absorbed skills", ""]
+        lines += [
+            f"Vendored at `{vendor.revision[:7]}` (release {vendor.version}), "
+            f"{vendor.licence}, {vendor.copyright}, unmodified; the digest "
+            f"lock at `content/vendor/blender-skills.lock.json` holds every "
+            "file. The kit review runs the `blender-export-pipelines` and "
+            "`blender-asset-qa` entries through `execute_blender_code`; "
+            f"`<vendor_dir>` is the package directory `{vendor.package_dir}`.",
+            "",
+            "| Skill | What it serves | Entry |",
+            "|---|---|---|",
+        ]
+        for skill in vendor.skills:
+            lines.append(
+                f"| `{skill.name}` | {_cell(skill.provides)} | `{skill.entry}` |"
             )
     if source.data_locations:
         lines += ["", "## Where the data lives", ""]
@@ -239,9 +259,11 @@ def render_functionality_skill(
     return "\n".join(lines)
 
 
-def render_skills(source: BlenderSource, snapshot: ToolSnapshot) -> Mapping[str, str]:
+def render_skills(
+    source: BlenderSource, snapshot: ToolSnapshot, vendor: VendorLock | None = None
+) -> Mapping[str, str]:
     """Package-relative skill paths to their Markdown text."""
-    files = {f"skills/{source.app}/SKILL.md": render_skill(source, snapshot)}
+    files = {f"skills/{source.app}/SKILL.md": render_skill(source, snapshot, vendor)}
     for func in source.functionalities:
         files[f"skills/{skill_name(source.app, func.name)}/SKILL.md"] = (
             render_functionality_skill(source, func, snapshot)
