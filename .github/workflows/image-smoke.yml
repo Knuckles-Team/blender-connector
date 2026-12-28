@@ -10,6 +10,7 @@ on:
       - image/**
       - deploy/**
       - scripts/smoke_images.py
+      - content/apps/blender.yml
       - .github/workflows/image-smoke.yml
   push:
     branches: [main]
@@ -18,6 +19,7 @@ on:
       - image/**
       - deploy/**
       - scripts/smoke_images.py
+      - content/apps/blender.yml
       - .github/workflows/image-smoke.yml
   workflow_dispatch:
 
@@ -59,7 +61,7 @@ jobs:
           CONNECTOR_IMAGE: smoke-connector
         run: docker compose -f deploy/compose.yml up -d
       - name: Assert the scene round trip
-        run: uv run --no-project --with fastmcp python scripts/smoke_images.py
+        run: uv run --no-project --with fastmcp --with pyyaml python scripts/smoke_images.py
       - name: Show the container logs
         if: failure()
         env:

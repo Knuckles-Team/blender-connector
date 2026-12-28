@@ -33,6 +33,7 @@ from blender_connector.content_gen.errors import (
     ContentError,
 )
 from blender_connector.content_gen.ontology import render_ontology
+from blender_connector.content_gen.policy import check_upstream_policy
 from blender_connector.content_gen.prompts import (
     render_prompts,
     unassigned_tools,
@@ -56,6 +57,7 @@ DEFAULT_SOURCE = REPO_ROOT / "content" / "apps" / "blender.yml"
 DEFAULT_SNAPSHOT = REPO_ROOT / "content" / "snapshots" / "blender.tools.json"
 DEFAULT_VENDOR_LOCK = REPO_ROOT / "content" / "vendor" / "blender-skills.lock.json"
 PACKAGE_DIR = REPO_ROOT / "blender_connector"
+DEFAULT_RESEARCH = REPO_ROOT / "specs" / "blender-connector" / "research.md"
 DEFAULT_VENDOR_DIR = PACKAGE_DIR / "content" / "vendor" / "blender-skills"
 
 REFRESH_TIMEOUT_DEFAULT_S = 30.0
@@ -221,6 +223,10 @@ def main(argv: list[str] | None = None) -> int:
         files = _committed_paths(source, snapshot, vendor)
         try:
             verify_vendor_lock(DEFAULT_VENDOR_DIR, vendor)
+            check_upstream_policy(
+                (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"),
+                DEFAULT_RESEARCH.read_text(encoding="utf-8"),
+            )
         except ContentError as exc:
             print(str(exc), file=sys.stderr)
             return 1

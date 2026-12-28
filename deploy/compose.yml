@@ -24,7 +24,7 @@ services:
       - GUI_DISPLAY_MODE=${GUI_DISPLAY_MODE:-auto}
     volumes:
       - tmp:/tmp
-      - home:/home/blender
+      - home:/home/app
       - type: bind
         source: ${BLENDER_SECRETS_DIR:-./secrets}
         target: /run/secrets
