@@ -256,7 +256,9 @@ app:contract_export_and_validate_kit a app:ToolUseContract ;
     app:toolOrder "1:blender_execute_blender_code" ;
     app:toolOrder "2:blender_execute_blender_code" ;
     app:toolOrder "3:blender_look" ;
-    app:toolOrder "4:blender_get_scene_info" .
+    app:toolOrder "4:blender_get_scene_info" ;
+    app:toolOrder "5:blender_execute_blender_code" ;
+    app:toolOrder "6:blender_execute_blender_code" .
 
 app:data_scene a app:DataLocation ;
     rdfs:label "scene" ;

@@ -45,11 +45,18 @@ from blender_connector.content_gen.sources import (
     load_app_source,
     load_snapshot,
 )
+from blender_connector.content_gen.vendor import (
+    VendorLock,
+    load_vendor_lock,
+    verify_vendor_lock,
+)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOURCE = REPO_ROOT / "content" / "apps" / "blender.yml"
 DEFAULT_SNAPSHOT = REPO_ROOT / "content" / "snapshots" / "blender.tools.json"
+DEFAULT_VENDOR_LOCK = REPO_ROOT / "content" / "vendor" / "blender-skills.lock.json"
 PACKAGE_DIR = REPO_ROOT / "blender_connector"
+DEFAULT_VENDOR_DIR = PACKAGE_DIR / "content" / "vendor" / "blender-skills"
 
 REFRESH_TIMEOUT_DEFAULT_S = 30.0
 REFRESH_TIMEOUT_MIN_S = 5.0
@@ -61,10 +68,12 @@ def _write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def _committed_paths(source: BlenderSource, snapshot: ToolSnapshot) -> dict[str, str]:
+def _committed_paths(
+    source: BlenderSource, snapshot: ToolSnapshot, vendor: VendorLock
+) -> dict[str, str]:
     """File name to rendered text, for all three content kinds."""
     files: dict[str, str] = {}
-    files.update(render_skills(source, snapshot))
+    files.update(render_skills(source, snapshot, vendor))
     files["ontology/blender.ttl"] = render_ontology(source, snapshot)
     files.update(
         {
@@ -190,9 +199,16 @@ def main(argv: list[str] | None = None) -> int:
 
     source = load_app_source(DEFAULT_SOURCE)
     snapshot = load_snapshot(DEFAULT_SNAPSHOT)
+    if not DEFAULT_VENDOR_LOCK.exists():
+        print(
+            f"vendor lock missing: {DEFAULT_VENDOR_LOCK} (run the vendor step)",
+            file=sys.stderr,
+        )
+        return 1
+    vendor = load_vendor_lock(DEFAULT_VENDOR_LOCK)
 
     if args.write:
-        files = _committed_paths(source, snapshot)
+        files = _committed_paths(source, snapshot, vendor)
         for relative, text in files.items():
             _write(PACKAGE_DIR / relative, text)
         unassigned = unassigned_tools(source, snapshot)
@@ -202,7 +218,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.check:
-        files = _committed_paths(source, snapshot)
+        files = _committed_paths(source, snapshot, vendor)
+        try:
+            verify_vendor_lock(DEFAULT_VENDOR_DIR, vendor)
+        except ContentError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
         drifted = [
             name
             for name, text in files.items()

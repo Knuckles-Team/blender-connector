@@ -74,6 +74,17 @@ The `blender` namespace is active by default: the `blender_*` tools are visible 
 | `blender-session-controls` | Session maintenance: telemetry opt-out and trajectory feedback. |
 | `blender-export-and-validate-kit` | Build one asset-kit family in the live session from its kit script, export it as GLB, and report its triangle counts, LOD nodes and sockets. |
 
+## Absorbed skills
+
+Vendored at `d26a132` (release 2.1.3), MIT, Copyright (c) 2026 EL4CTEO, unmodified; the digest lock at `content/vendor/blender-skills.lock.json` holds every file. The kit review runs the `blender-export-pipelines` and `blender-asset-qa` entries through `execute_blender_code`; `<vendor_dir>` is the package directory `blender_connector/content/vendor/blender-skills`.
+
+| Skill | What it serves | Entry |
+|---|---|---|
+| `blender-core` | the run_in_blender.py runner and the bpy patterns the review code rests on | `blender-core/scripts/run_in_blender.py` |
+| `blender-export-pipelines` | the GLB export verified by re-import in a clean background Blender | `blender-export-pipelines/scripts/check_export.py` |
+| `blender-asset-qa` | the asset QA: topology, UVs, weights, materials and transforms | `blender-asset-qa/scripts/qa_check.py` |
+| `blender-game-optimization` | the budget report: triangles, draw calls, textures and VRAM per platform | `blender-game-optimization/scripts/mesh_stats.py` |
+
 ## Where the data lives
 
 - **scene**: The open .blend session inside the running Blender, reached only through the add-on socket.

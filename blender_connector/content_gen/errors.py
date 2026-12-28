@@ -18,6 +18,8 @@ CONTENT_SNAPSHOT_STALE = "CONTENT_SNAPSHOT_STALE"
 CONTENT_FRONT_MATTER_UNSAFE = "CONTENT_FRONT_MATTER_UNSAFE"
 #: Skill description is longer than the connector-standard budget.
 CONTENT_DESCRIPTION_TOO_LONG = "CONTENT_DESCRIPTION_TOO_LONG"
+#: A vendored file is absent, edited past its digest or unlisted in the lock.
+CONTENT_VENDOR_MISSING = "CONTENT_VENDOR_MISSING"
 
 
 class ContentError(ValueError):
