@@ -27,3 +27,7 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R001 description`. Order is prod
 - [x] T021 [US5] CONN-BLENDER-CONNECTOR-R021 The add-on socket risk is documented.
 - [x] T022 [US1] CONN-BLENDER-CONNECTOR-R022 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
 - [ ] T023 [US1] CONN-BLENDER-CONNECTOR-R023 Scene frame anchors serve as one bounded typed read: the native tool, the fixed read script and the bound tests.
+- [ ] T024 [US1] CONN-BLENDER-CONNECTOR-R024 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T025 [US1] CONN-BLENDER-CONNECTOR-R025 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.
+- [ ] T026 [US1] CONN-BLENDER-CONNECTOR-R026 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T027 [US1] CONN-BLENDER-CONNECTOR-R027 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.
