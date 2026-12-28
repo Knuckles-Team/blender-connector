@@ -171,9 +171,12 @@ def render_skill(
             f"Vendored at `{vendor.revision[:7]}` (release {vendor.version}), "
             f"{vendor.licence}, {vendor.copyright}, unmodified; the digest "
             f"lock at `content/vendor/blender-skills.lock.json` holds every "
-            "file. The kit review runs the `blender-export-pipelines` and "
-            "`blender-asset-qa` entries through `execute_blender_code`; "
-            f"`<vendor_dir>` is the package directory `{vendor.package_dir}`.",
+            f"file, in the package directory `{vendor.package_dir}`. The "
+            "entries run headless, as `blender -b --python <entry> -- "
+            "<arguments>` on a machine that has both Blender and this package. "
+            "They never run through `execute_blender_code`: safe mode refuses "
+            "them, and in the container bundle Blender cannot read the package. "
+            "For a review in the live session use `blender-export-and-validate-kit`.",
             "",
             "| Skill | What it serves | Entry |",
             "|---|---|---|",

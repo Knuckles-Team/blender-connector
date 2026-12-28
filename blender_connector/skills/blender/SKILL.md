@@ -72,11 +72,11 @@ The `blender` namespace is active by default: the `blender_*` tools are visible 
 | `blender-assets` | Search and import library assets into the scene. |
 | `blender-generative-3d` | Generate 3D content from text or images; these operations may cost credits. |
 | `blender-session-controls` | Session maintenance: telemetry opt-out and trajectory feedback. |
-| `blender-export-and-validate-kit` | Build one asset-kit family in the live session from its kit script, export it as GLB, and report its triangle counts, LOD nodes and sockets. |
+| `blender-export-and-validate-kit` | Review one built asset-kit family in the live session: load its GLB into a scene of its own, report triangle counts, LOD nodes and sockets, check the meshes, and prove that the family survives an export. |
 
 ## Absorbed skills
 
-Vendored at `d26a132` (release 2.1.3), MIT, Copyright (c) 2026 EL4CTEO, unmodified; the digest lock at `content/vendor/blender-skills.lock.json` holds every file. The kit review runs the `blender-export-pipelines` and `blender-asset-qa` entries through `execute_blender_code`; `<vendor_dir>` is the package directory `blender_connector/content/vendor/blender-skills`.
+Vendored at `d26a132` (release 2.1.3), MIT, Copyright (c) 2026 EL4CTEO, unmodified; the digest lock at `content/vendor/blender-skills.lock.json` holds every file, in the package directory `blender_connector/content/vendor/blender-skills`. The entries run headless, as `blender -b --python <entry> -- <arguments>` on a machine that has both Blender and this package. They never run through `execute_blender_code`: safe mode refuses them, and in the container bundle Blender cannot read the package. For a review in the live session use `blender-export-and-validate-kit`.
 
 | Skill | What it serves | Entry |
 |---|---|---|

@@ -2,17 +2,22 @@
 
     python scripts/smoke_images.py [http://127.0.0.1:8000/mcp]
 
-Waits for the connector, then checks three things through it: the readiness tool reports the
-add-on socket reachable, ``blender_get_scene_info`` answers with scene data, and a rendered
-``blender_look`` returns an image. Each check is a pure function of the tool result.
+Waits for the connector, then checks four things through it: the readiness tool reports the
+add-on socket reachable, ``blender_get_scene_info`` answers with scene data, a rendered
+``blender_look`` returns an image, and the scripts of the kit review run under safe mode on a
+model that the smoke test exports first. Each check is a pure function of the tool result.
 """
 
 from __future__ import annotations
 
 import asyncio
+import json
 import sys
 import time
+from pathlib import Path
 from typing import Any
+
+import yaml
 
 DEFAULT_URL = "http://127.0.0.1:8000/mcp"
 READY_TIMEOUT_S = 300.0
@@ -59,6 +64,71 @@ def _text(content: list[Any]) -> str:
     )
 
 
+def check_review(outputs: list[str]) -> list[str]:
+    """Problems with the kit review; empty when every script ran and gave its line."""
+    marks = ("IMPORTED kit_review", "MESH ", "CHECKED True", "ROUNDTRIP True")
+    return [
+        f"the kit review gives no {mark.strip()!r}: {text[:300]}"
+        for mark, text in zip(marks, outputs, strict=True)
+        if mark not in text
+    ]
+
+
+def _yaml(*parts: str) -> dict[str, Any]:
+    path = Path(__file__).resolve().parent.parent.joinpath(*parts)
+    return dict(yaml.safe_load(path.read_text(encoding="utf-8")))
+
+
+def _bind(script: str) -> str:
+    """The script with its placeholders set to files in the folder both containers share."""
+    services = _yaml("deploy", "compose.yml")["services"]
+    shared = set(services["connector"]["volumes"]) & {
+        volume for volume in services["blender"]["volumes"] if isinstance(volume, str)
+    }
+    folder = shared.pop().partition(":")[2]
+    return (
+        script.replace("<glb_path>", f"{folder}/smoke-kit.glb")
+        .replace("<temp_path>", f"{folder}/smoke-kit-copy")
+        .replace("<review_scene>", "kit_review")
+    )
+
+
+def review_scripts() -> list[str]:
+    """The scripts of the authored kit review, bound to files both containers can reach."""
+    document = _yaml("content", "apps", "blender.yml")
+    review = next(
+        item
+        for item in document["functionality"]
+        if item["name"] == "export_and_validate_kit"
+    )
+    return [
+        _bind(json.loads(step["args"])["code"])
+        for step in review["steps"]
+        if step["tool"] == "execute_blender_code"
+    ]
+
+
+#: Exports one cube with a material: the model that the review then loads.
+MODEL_SCRIPT = """import bpy
+bpy.ops.mesh.primitive_cube_add()
+cube = bpy.context.object
+cube.data.materials.append(bpy.data.materials.new("smoke"))
+bpy.ops.export_scene.gltf(filepath="<glb_path>", export_format="GLB", use_selection=True)
+print("MODEL")"""
+
+
+async def _review(client: Any) -> list[str]:
+    outputs = []
+    for script in [_bind(MODEL_SCRIPT), *review_scripts()]:
+        result = await client.call_tool(
+            "blender_execute_blender_code", {"code": script}, raise_on_error=False
+        )
+        outputs.append(_text(result.content))
+    if "MODEL" not in outputs[0]:
+        return [f"the model of the review is not exported: {outputs[0][:300]}"]
+    return check_review(outputs[1:])
+
+
 async def _connect(url: str) -> Any:
     """Open one client session, retrying until the connector listens.
 
@@ -103,6 +173,7 @@ async def run(url: str) -> list[str]:
             "blender_look", {"shading": "rendered", "max_size": 256}
         )
         problems += check_look(look.content)
+        problems += await _review(client)
     finally:
         await client.__aexit__(None, None, None)
     return problems

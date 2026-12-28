@@ -59,7 +59,7 @@ def test_the_kit_review_prompt_is_listed(clean_upstream_env, monkeypatch) -> Non
     skill = (ROOT / "skills/blender-export-and-validate-kit/SKILL.md").read_text(
         encoding="utf-8"
     )
-    for step in ("1. ", "2. ", "3. ", "4. "):
+    for step in ("1. ", "2. ", "3. ", "4. ", "5. ", "6. "):
         assert step in skill
     for tool in ("execute_blender_code", "look", "get_scene_info"):
         assert f"blender_{tool}" in skill

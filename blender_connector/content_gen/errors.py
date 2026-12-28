@@ -20,6 +20,8 @@ CONTENT_FRONT_MATTER_UNSAFE = "CONTENT_FRONT_MATTER_UNSAFE"
 CONTENT_DESCRIPTION_TOO_LONG = "CONTENT_DESCRIPTION_TOO_LONG"
 #: A vendored file is absent, edited past its digest or unlisted in the lock.
 CONTENT_VENDOR_MISSING = "CONTENT_VENDOR_MISSING"
+#: The upstream pin leaves the recorded licence era.
+UPSTREAM_POLICY_VIOLATION = "UPSTREAM_POLICY_VIOLATION"
 
 
 class ContentError(ValueError):

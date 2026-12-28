@@ -119,7 +119,7 @@ def test_compose_bundle_shares_network_and_tmp_and_publishes_only_the_connector(
         "tmp:/tmp" in services["blender"]["volumes"]
         and "tmp:/tmp" in services["connector"]["volumes"]
     )
-    assert "home:/home/blender" in services["blender"]["volumes"]
+    assert "home:/home/app" in services["blender"]["volumes"]
     ports = services["blender"]["ports"]
     assert [(p["host_ip"], p["target"]) for p in ports] == [("127.0.0.1", 8000)]
     assert "ports" not in services["connector"] and not any(
