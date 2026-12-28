@@ -9,6 +9,7 @@ lists the absorbed skills with their entries.
 from __future__ import annotations
 
 import shutil
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -49,9 +50,7 @@ def test_the_vendored_skills_keep_their_attribution() -> None:
 @pytest.mark.spec("CONN-BLENDER-CONNECTOR-CONTENT-R011")
 def test_the_served_skill_surface_lists_the_absorbed_skills() -> None:
     source = load_app_source(REPO_ROOT / "content" / "apps" / "blender.yml")
-    snapshot = load_snapshot(
-        REPO_ROOT / "content" / "snapshots" / "blender.tools.json"
-    )
+    snapshot = load_snapshot(REPO_ROOT / "content" / "snapshots" / "blender.tools.json")
     vendor = _lock()
     text = render_skill(source, snapshot, vendor)
     assert "## Absorbed skills" in text
@@ -88,3 +87,17 @@ def test_a_vendored_file_without_a_lock_entry_refuses(tmp_path: Path) -> None:
         verify_vendor_lock(dest, lock)
     assert digest.value.code == CONTENT_VENDOR_MISSING
     assert "qa_check.py" in str(digest.value)
+
+
+@pytest.mark.spec("CONN-BLENDER-CONNECTOR-CONTENT-R011")
+def test_only_the_vendored_files_are_outside_the_complexity_census() -> None:
+    tool = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))[
+        "tool"
+    ]
+    counted = tuple(tool["complexity"]["census_paths"])
+    vendored = VENDOR_DIR.relative_to(REPO_ROOT).as_posix()
+    assert tool["pipelines"]["connector"]["vendored"] == [vendored]
+    for path in (REPO_ROOT / "blender_connector").rglob("*.py"):
+        name = path.relative_to(REPO_ROOT).as_posix()
+        inside = any(name == item or name.startswith(f"{item}/") for item in counted)
+        assert inside != name.startswith(f"{vendored}/"), name

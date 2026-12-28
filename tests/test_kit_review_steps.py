@@ -51,7 +51,12 @@ def test_every_script_stays_inside_safe_mode(name: str, code: str) -> None:
 
 
 def test_the_smoke_run_names_each_step_that_gives_no_result() -> None:
-    good = ["IMPORTED kit_review 1", "MESH Cube 12", "CHECKED True []", "ROUNDTRIP True"]
+    good = [
+        "IMPORTED kit_review 1",
+        "MESH Cube 12",
+        "CHECKED True []",
+        "ROUNDTRIP True",
+    ]
     assert smoke_images.check_review(good) == []
     refused = ["line 1: import of 'sys' is not allowed", *good[1:3], "ROUNDTRIP False"]
     assert len(smoke_images.check_review(refused)) == 2
@@ -60,4 +65,6 @@ def test_the_smoke_run_names_each_step_that_gives_no_result() -> None:
 def test_the_smoke_run_uses_the_scripts_of_the_review() -> None:
     scripts = smoke_images.review_scripts()
     assert len(scripts) == 4
-    assert not any("<" + name in text for text in scripts for name in ("glb", "temp", "review"))
+    assert not any(
+        "<" + name in text for text in scripts for name in ("glb", "temp", "review")
+    )

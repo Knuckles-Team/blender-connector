@@ -88,6 +88,38 @@ def _frontmatter(name: str, description: str, tags: list[str]) -> list[str]:
     ]
 
 
+def _absorbed_section(vendor: VendorLock) -> list[str]:
+    """The absorbed skills, and how an entry runs."""
+    lines = ["", "## Absorbed skills", ""]
+    lines += [
+        f"Vendored at `{vendor.revision[:7]}` (release {vendor.version}), "
+        f"{vendor.licence}, {vendor.copyright}, unmodified; the digest "
+        f"lock at `content/vendor/blender-skills.lock.json` holds every "
+        f"file, in the package directory `{vendor.package_dir}`. The "
+        "entries run headless, as `blender -b --python <entry> -- "
+        "<arguments>` on a machine that has both Blender and this package. "
+        "They never run through `execute_blender_code`: safe mode refuses "
+        "them, and in the container bundle Blender cannot read the package. "
+        "For a review in the live session use `blender-export-and-validate-kit`.",
+        "",
+        "| Skill | What it serves | Entry |",
+        "|---|---|---|",
+    ]
+    for skill in vendor.skills:
+        lines.append(f"| `{skill.name}` | {_cell(skill.provides)} | `{skill.entry}` |")
+    return lines
+
+
+def _functionality_section(source: BlenderSource) -> list[str]:
+    """One table line for each functionality skill."""
+    app = source.app
+    lines = ["", "## Functionality skills", ""]
+    lines += ["| Skill | Use it to |", "|---|---|"]
+    for func in source.functionalities:
+        lines.append(f"| `{skill_name(app, func.name)}` | {_cell(func.description)} |")
+    return lines
+
+
 def render_skill(
     source: BlenderSource, snapshot: ToolSnapshot, vendor: VendorLock | None = None
 ) -> str:
@@ -159,32 +191,9 @@ def render_skill(
         "each one against its own verify line before the next.",
     ]
     if source.functionalities:
-        lines += ["", "## Functionality skills", ""]
-        lines += ["| Skill | Use it to |", "|---|---|"]
-        for func in source.functionalities:
-            lines.append(
-                f"| `{skill_name(app, func.name)}` | {_cell(func.description)} |"
-            )
+        lines += _functionality_section(source)
     if vendor is not None:
-        lines += ["", "## Absorbed skills", ""]
-        lines += [
-            f"Vendored at `{vendor.revision[:7]}` (release {vendor.version}), "
-            f"{vendor.licence}, {vendor.copyright}, unmodified; the digest "
-            f"lock at `content/vendor/blender-skills.lock.json` holds every "
-            f"file, in the package directory `{vendor.package_dir}`. The "
-            "entries run headless, as `blender -b --python <entry> -- "
-            "<arguments>` on a machine that has both Blender and this package. "
-            "They never run through `execute_blender_code`: safe mode refuses "
-            "them, and in the container bundle Blender cannot read the package. "
-            "For a review in the live session use `blender-export-and-validate-kit`.",
-            "",
-            "| Skill | What it serves | Entry |",
-            "|---|---|---|",
-        ]
-        for skill in vendor.skills:
-            lines.append(
-                f"| `{skill.name}` | {_cell(skill.provides)} | `{skill.entry}` |"
-            )
+        lines += _absorbed_section(vendor)
     if source.data_locations:
         lines += ["", "## Where the data lives", ""]
         lines += [f"- **{loc.name}**: {loc.where}" for loc in source.data_locations]
