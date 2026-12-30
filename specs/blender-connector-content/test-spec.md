@@ -17,7 +17,7 @@ Governing spec: [spec.md](spec.md).
 ## Row test entries
 
 - `CONN-BLENDER-CONNECTOR-CONTENT-R001.1`: `tests/test_content_surfaces.py::test_default_content_surfaces` must observe the production server still listing the packaged prompts and rendering `contracts.ttl` from the split declaration modules, with the declaration surface unchanged; `tests/test_surface_contracts.py::test_declared_upstream_tools_match_the_snapshot` must observe the re-exported upstream tools still matching the committed snapshot.
-- `CONN-BLENDER-CONNECTOR-CONTENT-R010`: `tests/test_surface_aggregator.py::test_the_served_surface_is_byte_identical` (planned): the served surface reads byte-identical through the declaration module alone and through the aggregator's reachable modules.
+- `CONN-BLENDER-CONNECTOR-CONTENT-R010`: `tests/test_surface_aggregator.py::test_the_served_surface_is_byte_identical`: the served surface reads byte-identical through the declaration module alone and through the aggregator's reachable modules.
 - `CONN-BLENDER-CONNECTOR-CONTENT-R011`: `tests/test_content_vendor.py::test_the_vendored_skills_keep_their_attribution` (planned): every vendored file names its upstream copyright and licence; a vendored file without its lock entry refuses `CONTENT_VENDOR_MISSING`; the served skill surface lists the absorbed skills.
 
 
